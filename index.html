@@ -99,6 +99,7 @@ details.grading .gtxt{padding:8px 0 0 14px; color:var(--paper);}
 .plc h3{font-family:"VT323",monospace; font-size:22px; color:var(--phos); margin-bottom:6px;}
 .plc .dom{font-family:"VT323",monospace; font-size:18px; color:var(--phos); margin:12px 0 4px;}
 .plc .pq{padding:7px 0; border-bottom:1px solid #0d1c10; font-size:14px;}
+.plc .pq pre{white-space:pre-wrap; background:#050c07; border:1px solid var(--phos-dark); padding:6px 8px; margin-top:4px; font-size:13px; border-radius:2px;}
 .plc .pq .ans{color:var(--phos); margin-top:3px;}
 .plc .pq label{display:flex; gap:8px; align-items:center; margin-top:4px; color:var(--muted); font-size:13px; cursor:pointer;}
 .plc .pq input{accent-color:#3dfc72; width:17px; height:17px;}
@@ -156,14 +157,13 @@ const store = {
 };
 const PASS = 80;
 
-/* ================= THE ACADEMIC CALENDAR — the engine of the whole site =================
+/* ================= THE ACADEMIC CALENDAR =================
    Matriculation: Jul 26 – Aug 8, 2026.  Term I: Aug 9 (Sun) – Oct 17 (Sat), ten weeks.
-   Weeks run Sunday–Saturday. Problem sets and written work are due Saturday of their week.
-   Quizzes are Friday — assessment day. Finals and defenses land in the Examination and
-   Repair Week, Oct 18–24. Matriculation items are due Aug 8. This mirrors the charter. */
+   Written work due Saturdays. Quizzes Friday — assessment day. Finals and defenses in the
+   Examination and Repair Week, Oct 18–24. Matriculation items due Aug 8. */
 const T1START = new Date(2026,7,9);
 const MATRIC  = new Date(2026,6,26);
-const EXAM_S  = new Date(2026,9,18), EXAM_E = new Date(2026,9,24);
+const EXAM_E  = new Date(2026,9,24);
 function strip(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
 function wkDate(i,off){ return new Date(2026,7,9+i*7+off); }
 function fdate(d){ return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); }
@@ -179,11 +179,9 @@ function phase(){
   if(t<=strip(EXAM_E)) return {p:"exam", label:"Examination and Repair Week · Oct 18 – 24 · finals, juries, defenses, repairs"};
   return {p:"post", label:"Term I complete · Term II begins Oct 25"};
 }
-/* due-date helpers: numeric week n (1-based) → Sat of that week; 0 → Aug 8 (matriculation);
-   quizzes → Fri; finals → exam week; "w"/"m"/"s" → recurring chips, never overdue */
-function dueForWeekTask(wi, isQuiz){ return wkDate(wi, isQuiz?5:6); }
+function dueForWeekTask(wi,isQuiz){ return wkDate(wi, isQuiz?5:6); }
 function dueForItem(n){ return n===0? new Date(2026,7,8) : wkDate(n-1,6); }
-function dueChip(d, done){
+function dueChip(d,done){
   if(done) return `<span class="due">done</span>`;
   const t=todayD();
   if(t>strip(d)) return `<span class="due od">overdue · was ${fdate(d)}</span>`;
@@ -193,7 +191,7 @@ function dueChip(d, done){
 }
 function recChip(kind){ return `<span class="due">${kind==="w"?"every week":kind==="m"?"every month":"standing"}</span>`; }
 
-/* ===== The daily timetable — the charter's real week, day by day ===== */
+/* ===== The daily timetable — the charter's real week ===== */
 const DAYPLAN = [
  ["Light mixed review over coffee","Batch cooking, 7:00–9:00","House, car and workspace reset","Money and admin review","Weekly tutorial or discussion, 11:30","Afternoon: reading, walking, recovery","Inner Council + plan the week, 3:30","No new projects tonight"],
  ["4:30–7:00 · MAT 101 deep block — lecture and examples","8:00–11:00 · Paid art and commissions","11:00 · Sales contacts","1:00 · MUS 101 theory and ear","2:45 · CSC 101 lab","4:30 · Strength","Evening · Shadow Ledger, prep tomorrow"],
@@ -203,52 +201,104 @@ const DAYPLAN = [
  ["4:30–7:00 · CSC 101 deep work","8:00–10:00 · MAT 101 weekly quiz — assessment day","10:15 · Tutorial prep","11:30 · Oral defense of one piece of work","1:30 · Composition studio","3:15 · QTR 090 read-only review","4:30 · Strength","Evening · Weekly review"],
  ["4:30–7:00 · Integrated math + Python project","8:00–10:00 · Finish and deliver visual work","10:30 · Composition studio","1:30 · Export scores, audio, code","3:15 · Weekly jury","4:15 · Public post of the week","Early shutdown"],
 ];
-const MATRICPLAN = ["Record baselines — sleep, food, money, environment","Stand up the container: binder, calendar, one spreadsheet","Set the workspace and clean the car","Tue/Thu 8:00–12:00 · Agency block — GA, birth certificate, Social Security, DMV","Take the three placement diagnostics (they are in Courses)","Install Anki, first 20 cards","Set the sleep window: 8:30p – 4:00a","No formal coursework yet — that starts Aug 9"];
+const MATRICPLAN = ["Record baselines — sleep, food, money, environment","Stand up the container: binder, calendar, one spreadsheet","Set the workspace and clean the car","Tue/Thu 8:00–12:00 · Agency block — GA, birth certificate, Social Security, DMV","Take the three placement exams — inside MAT, CSC and MUS","Install Anki, first 20 cards","Set the sleep window: 8:30p – 4:00a","No formal coursework yet — that starts Aug 9"];
 const ANCHORS = "Anki 20 minutes, first thing · one finished thing before shutdown · sleep window holds, 8:30p – 4:00a";
 
-/* ================= PLACEMENT EXAM (real, embedded) ================= */
-const DOMS = [
- {name:"Arithmetic and order of operations", repair:"§1.1 — drill until fluent before Week 1"},
- {name:"Fractions, ratios and percents", repair:"§1.1–1.3 with extra fraction drills in Week 1"},
- {name:"Signed numbers and expressions", repair:"§1.4–1.5 gets double time in Weeks 2–3"},
- {name:"Linear equations and formulas", repair:"§2.2–2.3 gets double time in Weeks 4–5"},
- {name:"Inequalities and interval notation", repair:"§2.7 gets double time in Week 7"},
- {name:"Graphs, slope and functions", repair:"§3.1 and §4.1 get double time in Weeks 8–9"},
-];
-const PQ = [
- {d:0,q:"17 + 6 × 4 = ?", a:"41 — multiply first: 17 + 24."},
- {d:0,q:"(35 − 15) ÷ 4 + 3² = ?", a:"14 — 20 ÷ 4 = 5, plus 9."},
- {d:0,q:"2.5 × 0.4 = ?", a:"1.0"},
- {d:0,q:"1000 − 10³ ÷ 5 = ?", a:"800 — 10³ = 1000, ÷5 = 200, then subtract."},
- {d:0,q:"√144 + 4² = ?", a:"28 — 12 + 16."},
- {d:1,q:"3/4 + 5/8 = ?", a:"11/8, i.e. 1 3/8 — common denominator 8."},
- {d:1,q:"2/3 × 9/10 = ?", a:"3/5 — 18/30 reduced."},
- {d:1,q:"5/6 ÷ 1/3 = ?", a:"5/2, i.e. 2 1/2 — multiply by the reciprocal."},
- {d:1,q:"What is 35% of 240?", a:"84"},
- {d:1,q:"18 is what percent of 45?", a:"40%"},
- {d:1,q:"A trade risks $50 to make $175. What is the reward-to-risk ratio?", a:"3.5 to 1"},
- {d:2,q:"−7 + 12 − (−5) = ?", a:"10 — subtracting a negative adds."},
- {d:2,q:"(−4)(−6) − 8 = ?", a:"16 — 24 minus 8."},
- {d:2,q:"Simplify: 3x + 5 − 7x + 2", a:"−4x + 7"},
- {d:2,q:"Simplify: 4(2a − 3) − (a + 6)", a:"7a − 18 — 8a − 12 − a − 6."},
- {d:2,q:"Evaluate x² − 3x when x = −2", a:"10 — 4 + 6. Watch the sign: −3(−2) = +6."},
- {d:3,q:"Solve: 3x − 7 = 20", a:"x = 9"},
- {d:3,q:"Solve: 5(x + 2) = 3x + 18", a:"x = 4 — 5x + 10 = 3x + 18."},
- {d:3,q:"Solve: x/4 + 3 = 11", a:"x = 32"},
- {d:3,q:"Solve for w:  P = 2l + 2w", a:"w = (P − 2l) / 2"},
- {d:3,q:"MNQ moves $2 per point. Your max loss on a trade is $150. How many points against you until you hit it?", a:"75 points — 150 ÷ 2."},
- {d:3,q:"Solve: 2(3x − 1) = 4x + 10", a:"x = 6 — 6x − 2 = 4x + 10."},
- {d:4,q:"Solve: −3x + 5 > 14", a:"x < −3 — dividing by a negative flips the inequality."},
- {d:4,q:"Write in interval notation: −2 < x ≤ 7", a:"(−2, 7]"},
- {d:4,q:"Solve and write in interval notation: 2x − 4 ≤ 10", a:"x ≤ 7, i.e. (−∞, 7]"},
- {d:4,q:"Your account starts at $50,000 with a $2,000 max drawdown. Write the inequality for an allowed balance b.", a:"b ≥ 48,000"},
- {d:5,q:"Slope of the line through (1, 2) and (5, 10)?", a:"2 — rise 8 over run 4."},
- {d:5,q:"For y = −3x + 7, give the slope and y-intercept.", a:"slope −3, intercept 7"},
- {d:5,q:"If f(x) = 2x² − 1, what is f(−3)?", a:"17 — 2(9) − 1."},
- {d:5,q:"Equation of the line through (0, 4) with slope 1/2?", a:"y = x/2 + 4"},
- {d:5,q:"Does x = y² define y as a function of x?", a:"No — one x gives two y values (x = 4 → y = ±2)."},
- {d:5,q:"An equity curve rises $600 over 12 trading days. Average rate of change per day?", a:"$50 per day"},
-];
+/* ================= THE PLACEMENT ENGINE — one engine, three real exams ================= */
+const PLC = {
+"MAT 101":{ title:"MAT101-PLACEMENT01", n:32, time:"aim for 60 minutes",
+ intro:"Six domains, closed book. Work on paper, then reveal the answers and check yourself honestly.",
+ doms:[
+  {name:"Arithmetic and order of operations", repair:"§1.1 — drill until fluent before Week 1"},
+  {name:"Fractions, ratios and percents", repair:"§1.1–1.3 with extra fraction drills in Week 1"},
+  {name:"Signed numbers and expressions", repair:"§1.4–1.5 gets double time in Weeks 2–3"},
+  {name:"Linear equations and formulas", repair:"§2.2–2.3 gets double time in Weeks 4–5"},
+  {name:"Inequalities and interval notation", repair:"§2.7 gets double time in Week 7"},
+  {name:"Graphs, slope and functions", repair:"§3.1 and §4.1 get double time in Weeks 8–9"}],
+ pass:"Clean sweep across every domain. Start Week 1 at full speed.",
+ qs:[
+  {d:0,q:"17 + 6 × 4 = ?", a:"41 — multiply first: 17 + 24."},
+  {d:0,q:"(35 − 15) ÷ 4 + 3² = ?", a:"14 — 20 ÷ 4 = 5, plus 9."},
+  {d:0,q:"2.5 × 0.4 = ?", a:"1.0"},
+  {d:0,q:"1000 − 10³ ÷ 5 = ?", a:"800 — 10³ = 1000, ÷5 = 200, then subtract."},
+  {d:0,q:"√144 + 4² = ?", a:"28 — 12 + 16."},
+  {d:1,q:"3/4 + 5/8 = ?", a:"11/8, i.e. 1 3/8 — common denominator 8."},
+  {d:1,q:"2/3 × 9/10 = ?", a:"3/5 — 18/30 reduced."},
+  {d:1,q:"5/6 ÷ 1/3 = ?", a:"5/2, i.e. 2 1/2 — multiply by the reciprocal."},
+  {d:1,q:"What is 35% of 240?", a:"84"},
+  {d:1,q:"18 is what percent of 45?", a:"40%"},
+  {d:1,q:"A trade risks $50 to make $175. What is the reward-to-risk ratio?", a:"3.5 to 1"},
+  {d:2,q:"−7 + 12 − (−5) = ?", a:"10 — subtracting a negative adds."},
+  {d:2,q:"(−4)(−6) − 8 = ?", a:"16 — 24 minus 8."},
+  {d:2,q:"Simplify: 3x + 5 − 7x + 2", a:"−4x + 7"},
+  {d:2,q:"Simplify: 4(2a − 3) − (a + 6)", a:"7a − 18 — 8a − 12 − a − 6."},
+  {d:2,q:"Evaluate x² − 3x when x = −2", a:"10 — 4 + 6. Watch the sign: −3(−2) = +6."},
+  {d:3,q:"Solve: 3x − 7 = 20", a:"x = 9"},
+  {d:3,q:"Solve: 5(x + 2) = 3x + 18", a:"x = 4 — 5x + 10 = 3x + 18."},
+  {d:3,q:"Solve: x/4 + 3 = 11", a:"x = 32"},
+  {d:3,q:"Solve for w:  P = 2l + 2w", a:"w = (P − 2l) / 2"},
+  {d:3,q:"MNQ moves $2 per point. Your max loss on a trade is $150. How many points against you until you hit it?", a:"75 points — 150 ÷ 2."},
+  {d:3,q:"Solve: 2(3x − 1) = 4x + 10", a:"x = 6 — 6x − 2 = 4x + 10."},
+  {d:4,q:"Solve: −3x + 5 > 14", a:"x < −3 — dividing by a negative flips the inequality."},
+  {d:4,q:"Write in interval notation: −2 < x ≤ 7", a:"(−2, 7]"},
+  {d:4,q:"Solve and write in interval notation: 2x − 4 ≤ 10", a:"x ≤ 7, i.e. (−∞, 7]"},
+  {d:4,q:"Your account starts at $50,000 with a $2,000 max drawdown. Write the inequality for an allowed balance b.", a:"b ≥ 48,000"},
+  {d:5,q:"Slope of the line through (1, 2) and (5, 10)?", a:"2 — rise 8 over run 4."},
+  {d:5,q:"For y = −3x + 7, give the slope and y-intercept.", a:"slope −3, intercept 7"},
+  {d:5,q:"If f(x) = 2x² − 1, what is f(−3)?", a:"17 — 2(9) − 1."},
+  {d:5,q:"Equation of the line through (0, 4) with slope 1/2?", a:"y = x/2 + 4"},
+  {d:5,q:"Does x = y² define y as a function of x?", a:"No — one x gives two y values (x = 4 → y = ±2)."},
+  {d:5,q:"An equity curve rises $600 over 12 trading days. Average rate of change per day?", a:"$50 per day"}]},
+"CSC 101":{ title:"CSC101-PLACEMENT01", n:12, time:"aim for 25 minutes",
+ intro:"Three domains, no running the code — predict on paper first, then reveal. Pass 80+ overall and Weeks 1–3 run at review speed. Optional stretch afterwards: attempt CS50P Problem Set 2 cold on Harvard's site to confirm.",
+ doms:[
+  {name:"Reading code — predict the output", repair:"Start at Lecture 0 in full, no skipping"},
+  {name:"Conditionals and loops", repair:"Weeks 1–3 at full pace, no review speed"},
+  {name:"Bugs and concepts", repair:"Add the CS50P debugging short before Week 4"}],
+ pass:"Strong across all three. Weeks 1–3 at review speed — spend the saved hours on the builds.",
+ qs:[
+  {d:0,q:"What prints?", code:"x = 3\ny = x * 2 + 1\nprint(y)", a:"7"},
+  {d:0,q:"What prints?", code:"print(\"ab\" * 3)", a:"ababab"},
+  {d:0,q:"What prints?", code:"n = 10\nn = n + 5\nprint(n)", a:"15"},
+  {d:0,q:"What prints?", code:"print(len(\"trade\"))", a:"5"},
+  {d:1,q:"What prints, exactly?", code:"for i in range(3):\n    print(i)", a:"0, 1 and 2 — each on its own line. range(3) stops before 3."},
+  {d:1,q:"What prints?", code:"x = 5\nif x > 3:\n    print(\"yes\")\nelse:\n    print(\"no\")", a:"yes"},
+  {d:1,q:"What prints?", code:"total = 0\nfor n in [2, 4, 6]:\n    total += n\nprint(total)", a:"12"},
+  {d:1,q:"What prints?", code:"i = 0\nwhile i < 2:\n    i += 1\nprint(i)", a:"2"},
+  {d:2,q:"Spot the bug:", code:"if x = 5:\n    print(\"five\")", a:"= assigns; comparison needs ==. Python refuses to run this."},
+  {d:2,q:"In one sentence: what does return do that print does not?", a:"return hands the value back to the caller so other code can use it; print only displays it."},
+  {d:2,q:"What happens?", code:"nums = [1, 2, 3]\nprint(nums[3])", a:"IndexError — indexes start at 0, so the last item is nums[2]."},
+  {d:2,q:"Why wrap int(input(...)) in try/except?", a:"The user can type anything; catching ValueError keeps bad input from crashing the program."}]},
+"MUS 101":{ title:"MUS101-PLACEMENT01", n:20, time:"aim for 20 minutes",
+ intro:"Four domains: both clefs, rhythm, and the keyboard itself. Answer on paper (sit at the keyboard for the last five), then reveal and check honestly.",
+ doms:[
+  {name:"Treble clef — name the note", repair:"Week 1 note drills get double time, plus daily flashcards"},
+  {name:"Bass clef — name the note", repair:"Week 1 note drills get double time on bass clef especially"},
+  {name:"Rhythm and note values", repair:"Week 2 rhythm work gets double time"},
+  {name:"Keyboard geography", repair:"Alfred's Unit 1 keyboard geography before Week 1"}],
+ pass:"You already read and find your way. Weeks 1–2 run at review speed — bank the hours for ear training.",
+ qs:[
+  {d:0,q:"Treble clef: the note sitting on the bottom line.", a:"E — the lines are E G B D F, bottom to top."},
+  {d:0,q:"Treble clef: the note in the second space from the bottom.", a:"A — the spaces spell F A C E."},
+  {d:0,q:"Treble clef: the note on the third line.", a:"B"},
+  {d:0,q:"Treble clef: the note on the top line.", a:"F"},
+  {d:0,q:"Treble clef: the note in the third space.", a:"C"},
+  {d:1,q:"Bass clef: the note on the bottom line.", a:"G — the lines are G B D F A, bottom to top."},
+  {d:1,q:"Bass clef: the note in the second space from the bottom.", a:"C — the spaces spell A C E G."},
+  {d:1,q:"Bass clef: the note on the middle line.", a:"D"},
+  {d:1,q:"Bass clef: the note on the top line.", a:"A"},
+  {d:1,q:"Bass clef: the note in the fourth space.", a:"G"},
+  {d:2,q:"In 4/4 time, how many beats does a whole note get?", a:"4"},
+  {d:2,q:"How many quarter notes equal one half note?", a:"2"},
+  {d:2,q:"In 4/4, how many eighth notes fill one beat?", a:"2"},
+  {d:2,q:"In 3/4 time, how many quarter-note beats per measure?", a:"3"},
+  {d:2,q:"How many beats does a dotted half note last in 4/4?", a:"3 — the dot adds half the value."},
+  {d:3,q:"At the keyboard: middle C sits just to the left of which group of black keys?", a:"The group of two."},
+  {d:3,q:"Going up the white keys from C: C, D, then?", a:"E"},
+  {d:3,q:"F sits just to the left of which group of black keys?", a:"The group of three."},
+  {d:3,q:"From one C up to the next C, how many white keys, counting both?", a:"8 — the octave."},
+  {d:3,q:"Which white key sits between the two black keys in the group of two?", a:"D"}]},
+};
 
 /* ================= EXAM OFFICE PROMPTS ================= */
 function matQuizPrompt(n,cumEnd,sec,topic){
@@ -343,22 +393,20 @@ const TERMS = [
   courses:[
   C("ORI 000",0,"Matriculation","The two setup weeks that make Aug 9 possible. Everything here is due before the first day of class.","None.",
     [["The charter, Week 0A–0B",false]], "lab",
-    {items:[["ORI000-CNT1","Stand up the container: one binder, one calendar, one spreadsheet",0],["ORI000-WSP1","Set the workspace and clean the car",0],["ORI000-SLP1","Set the sleep window: 8:30p – 4:00a",0],["ORI000-DG01","Take all three placement diagnostics, below in each course",0],["ORI000-D1R1","Record the Day 1 statement and baselines",0]]}),
+    {items:[["ORI000-CNT1","Stand up the container: one binder, one calendar, one spreadsheet",0],["ORI000-WSP1","Set the workspace and clean the car",0],["ORI000-SLP1","Set the sleep window: 8:30p – 4:00a",0],["ORI000-DG01","Take all three placement exams — they are inside MAT 101, CSC 101 and MUS 101",0],["ORI000-D1R1","Record the Day 1 statement and baselines",0]]}),
   C("MAT 101",4,"Foundations of Algebraic Reasoning",
     "Arithmetic through functions, straight through the book in order. This course covers chapters 1–4; the same book continues as MAT 112 next term (chapters 5–13). One text, two courses — the Calc I / Calc II pattern.",
     "None. The placement exam below sets your true starting point — due by Aug 8.",
     [["OpenStax — Algebra and Trigonometry 2e",true]], "mat", {placement:true}),
   C("CSC 101",4,"Python and Computational Thinking I",
     "Harvard's CS50P in full — its lectures and its actual problem sets — plus one trading build a week that applies each lecture.",
-    "None. Diagnostic due by Aug 8: attempt Problem Set 2 cold. Score 80+ and Weeks 1–3 run at review speed.",
-    [["Harvard CS50P",true]], "csc",
-    {diag:{code:"CSC101-PLACEMENT01", label:"Diagnostic — attempt CS50P Problem Set 2 cold (the real one, on Harvard's site), 60 minutes. Log what you scored yourself out of 100. Not graded — it sets your pace.", qkey:"diag:CSC 101"}}),
+    "None. The placement exam below is due by Aug 8 — pass 80+ and Weeks 1–3 run at review speed.",
+    [["Harvard CS50P",true]], "csc", {placement:true}),
   C("MUS 101",2,"Musicianship, Keyboard and Ear Training I",
     "Notation to phrase structure through Open Music Theory, with a daily keyboard and ear prescription, ending in a jury.",
-    "None. Diagnostic due by Aug 8.",
+    "None. The placement exam below is due by Aug 8.",
     [["Open Music Theory",true],["Alfred's Basic Adult All-in-One (piano method)",false]], "mus",
-    {diag:{code:"MUS101-PLACEMENT01", label:"Diagnostic — tap Get exam for a 15-item note-naming and rhythm check. Not graded.", qkey:"diag:MUS 101", prompt: musTestPrompt("placement check: note naming on both clefs, simple rhythm echo, and finding notes at the keyboard")},
-     daily:"Daily, six days a week, 60 minutes: technique 15 · reading 10 · rhythm 10 · ear and singing 10 · repertoire 15."}),
+    {placement:true, daily:"Daily, six days a week, 60 minutes: technique 15 · reading 10 · rhythm 10 · ear and singing 10 · repertoire 15."}),
   C("CMP 101",2,"Composition Studio I",
     "Four finished miniatures and one revision, each through the full cycle: idea → sketch → draft → critique → revision → export. Each milestone has its week.",
     "Alongside MUS 101.",
@@ -460,9 +508,20 @@ const CONSTITUTION = ["No academic work after shutdown.","No advancing without p
 const HONOR = ["Attempt every problem set in full before opening any answer key. First-attempt target: 80%.","Every miss goes to Repairs, gets reworked fresh, and is retested before you advance.","Quizzes and exams are closed-book, timed, and cumulative — the MIT rhythm.","Placement exams are diagnostic, never punitive. They set your true starting point.","If you cannot explain submitted work out loud, unaided, you did not do it yet.","The AI Rule: AI may explain, examine, and review after your attempt. It may not produce work you then sign."];
 const TUTORIAL = ["What did you attempt?","Why did you choose that method?","Where did you become uncertain?","What error did you make?","What assumption did you use?","Could another method work?","Can you explain the result without notes?","What would change if one condition changed?","What did the assignment teach you?","What requires repair next week?"];
 
-/* ================= STATE ================= */
-let S = store.get("roi4_state", {checks:{}, scores:{}, xp:0, log:[], lastDay:null, streak:0, plc:{revealed:false, right:{}, logged:false}});
-function save(){ store.set("roi4_state", S); }
+/* ================= STATE (with migration from v4) ================= */
+let S = store.get("roi5_state", null);
+if(!S){
+  const old = store.get("roi4_state", null);
+  if(old){
+    S = {checks:old.checks||{}, scores:old.scores||{}, xp:old.xp||0, log:old.log||[], lastDay:old.lastDay||null, streak:old.streak||0, plc:{}};
+    if(old.plc && (old.plc.revealed || old.plc.logged || Object.keys(old.plc.right||{}).length)) S.plc["MAT 101"]=old.plc;
+  } else {
+    S = {checks:{}, scores:{}, xp:0, log:[], lastDay:null, streak:0, plc:{}};
+  }
+  store.set("roi5_state", S);
+}
+function plcState(code){ if(!S.plc[code]) S.plc[code]={revealed:false, right:{}, logged:false}; return S.plc[code]; }
+function save(){ store.set("roi5_state", S); }
 function todayISO(){ return new Date().toISOString().slice(0,10); }
 function touchStreak(){ const t=todayISO(); if(S.lastDay===t) return; const y=new Date(Date.now()-864e5).toISOString().slice(0,10); S.streak=(S.lastDay===y)?S.streak+1:1; S.lastDay=t; }
 function logEv(msg,cls){ const t=new Date().toTimeString().slice(0,8); S.log.unshift({t,msg,cls}); if(S.log.length>90) S.log.length=90; }
@@ -541,23 +600,22 @@ function repairList(){
   return out;
 }
 
-/* ================= THE DUE LIST — real authority, from real dates ================= */
+/* ================= DUE — authority from real dates ================= */
 function dueList(){
   const out=[]; const t=todayD(); const w=curWeek(); const weekEnd = w>=0? strip(wkDate(Math.min(w,9),6)) : strip(new Date(2026,7,8));
   const t1=TERMS[0];
-  // placements first if not done
-  if(!S.plc.logged) out.push({cc:"MAT 101", tx:"Take the placement exam — 32 real questions, sitting in the course.", id:"MAT101", due:new Date(2026,7,8), prio:1});
   t1.courses.forEach(c=>{
-    if(c.diag && S.scores[c.diag.qkey]==null) out.push({cc:c.code, tx:"Run the diagnostic ("+c.diag.code+").", id:c.code.replace(/\s/g,""), due:new Date(2026,7,8), prio:1});
+    if(c.placement && !plcState(c.code).logged){
+      out.push({cc:c.code, tx:"Take the placement exam — "+PLC[c.code].n+" real questions, sitting in the course.", id:c.code.replace(/\s/g,""), due:new Date(2026,7,8), prio:1, od:t>strip(new Date(2026,7,8))});
+    }
     const chks=flatChecks(c);
     chks.forEach((task,i)=>{
       if(S.checks[c.code+"#c"+i]) return;
-      if(task.rec) return; // recurring lives in the day plan, not the deadline list
+      if(task.rec) return;
       if(!task.due) return;
       const d=strip(task.due);
       if(d<=weekEnd) out.push({cc:c.code, tx:task.tx, id:c.code.replace(/\s/g,""), due:task.due, prio:(c.code==="STB 090"||c.code==="ORI 000")?0:2, od:d<t});
     });
-    // quizzes due
     courseWeeks(c).forEach(wk=>wk.tasks.forEach(task=>{
       if(task.type!=="quiz") return;
       if(S.scores[task.qkey]!=null) return;
@@ -571,7 +629,7 @@ function dueList(){
 
 /* ================= RENDER ================= */
 const view=document.getElementById("view");
-let cur="dash", openCourses=store.get("roi4_open",{}), openWeeks=store.get("roi4_wk",{});
+let cur="dash", openCourses=store.get("roi5_open",{}), openWeeks=store.get("roi5_wk",{});
 
 function gradingDetails(){
   return `<details class="grading"><summary>How grading works (tap if you care)</summary><div class="gtxt">
@@ -590,36 +648,38 @@ function genBlock(pIdx, kind){
   <div class="qrow"><button class="genbtn" data-copy="${pIdx}">Copy</button><span class="note" style="margin:0">Paste this to Claude or ChatGPT — your examiner writes the real thing on the spot, fresh every time, so there is no answer key to peek at.</span></div></div>`;
 }
 
-/* ---- placement (embedded) ---- */
-function placementHTML(){
-  const p=S.plc;
-  let h=`<div class="plc"><h3>MAT101-PLACEMENT01 — the real thing, right here</h3>
-  <div class="note" style="margin-top:0">32 questions, six domains, aim for 60 minutes, closed book. Due by ${fdate(new Date(2026,7,8))}. Diagnostic — it cannot hurt you, it only places you. Work on paper, then reveal the answers and check yourself honestly.</div>`;
+/* ---- the placement engine (generic) ---- */
+function placementHTML(code){
+  const spec=PLC[code]; const p=plcState(code);
+  let h=`<div class="plc"><h3>${spec.title} — the real thing, right here</h3>
+  <div class="note" style="margin-top:0">${spec.n} questions, ${spec.time}, closed book. Due by ${fdate(new Date(2026,7,8))}. Diagnostic — it cannot hurt you, it only places you. ${spec.intro}</div>`;
   let lastD=-1;
-  PQ.forEach((it,i)=>{
-    if(it.d!==lastD){ h+=`<div class="dom">${DOMS[it.d].name}</div>`; lastD=it.d; }
+  spec.qs.forEach((it,i)=>{
+    if(it.d!==lastD){ h+=`<div class="dom">${spec.doms[it.d].name}</div>`; lastD=it.d; }
     h+=`<div class="pq"><div>${i+1}. ${it.q}</div>`;
-    if(p.revealed){ h+=`<div class="ans">Answer: ${it.a}</div><label><input type="checkbox" data-plc="${i}" ${p.right[i]?"checked":""}> I got this one right</label>`; }
+    if(it.code) h+=`<pre>${it.code}</pre>`;
+    if(p.revealed){ h+=`<div class="ans">Answer: ${it.a}</div><label><input type="checkbox" data-plc="${code}|${i}" ${p.right[i]?"checked":""}> I got this one right</label>`; }
     h+=`</div>`;
   });
-  if(!p.revealed){ h+=`<div class="qrow" style="margin-top:12px"><button class="pl-btn" data-plreveal="1">I am done — show the answers</button></div>`; }
+  if(!p.revealed){ h+=`<div class="qrow" style="margin-top:12px"><button class="pl-btn" data-plreveal="${code}">I am done — show the answers</button></div>`; }
   else {
-    const res=placementScore();
-    h+=`<div class="result"><b>${res.right} / 32 (${res.pct}%)</b><br>`;
-    if(res.weak.length){ h+=`<span class="weak">Repair plan before Week 1:</span><br>`+res.weak.map(d=>"· "+DOMS[d].name+" → "+DOMS[d].repair).join("<br>"); }
-    else h+=`Clean sweep across every domain. Start Week 1 at full speed.`;
+    const res=placementScore(code);
+    h+=`<div class="result"><b>${res.right} / ${spec.n} (${res.pct}%)</b><br>`;
+    if(res.weak.length){ h+=`<span class="weak">Repair plan before Week 1:</span><br>`+res.weak.map(d=>"· "+spec.doms[d].name+" → "+spec.doms[d].repair).join("<br>"); }
+    else h+=spec.pass;
     h+=`</div>`;
-    if(!p.logged) h+=`<div class="qrow" style="margin-top:10px"><button class="pl-btn" data-pllog="1">Log my placement</button></div>`;
+    if(!p.logged) h+=`<div class="qrow" style="margin-top:10px"><button class="pl-btn" data-pllog="${code}">Log my placement</button></div>`;
     else h+=`<div class="note">Placement logged. It is diagnostic — it never touches your grade.</div>`;
   }
   h+=`</div>`;
   return h;
 }
-function placementScore(){
-  let right=0; const perD=DOMS.map(()=>({r:0,n:0}));
-  PQ.forEach((it,i)=>{ perD[it.d].n++; if(S.plc.right[i]){right++; perD[it.d].r++;} });
+function placementScore(code){
+  const spec=PLC[code]; const p=plcState(code);
+  let right=0; const perD=spec.doms.map(()=>({r:0,n:0}));
+  spec.qs.forEach((it,i)=>{ perD[it.d].n++; if(p.right[i]){right++; perD[it.d].r++;} });
   const weak=[]; perD.forEach((d,i)=>{ if(d.r/d.n<0.8) weak.push(i); });
-  return {right, pct:Math.round(right/32*100), weak};
+  return {right, pct:Math.round(right/spec.n*100), weak};
 }
 
 function courseBody(c,k,locked){
@@ -627,8 +687,7 @@ function courseBody(c,k,locked){
   if(locked){ h+=`<div class="note">Opens after the prior term clears. Read everything now; buy the books only when the term begins — Constitution 3.</div>`; return h; }
   if(c.kind!=="lab") h+=gradingDetails();
   if(c.daily) h+=`<div class="note" style="margin-bottom:8px">${c.daily}</div>`;
-  if(c.placement) h+=placementHTML();
-  if(c.diag){ h+=`<div class="plc"><h3>${c.diag.code}</h3><div class="note" style="margin-top:0">${c.diag.label} Due by ${fdate(new Date(2026,7,8))}.</div>${quizCell(c.diag.qkey, S.scores[c.diag.qkey], true)}${c.diag.prompt? genBlock(P(c.diag.prompt),"exam"):""}</div>`; }
+  if(c.placement) h+=placementHTML(c.code);
   const weeks=courseWeeks(c); const cw=curWeek();
   let ci=0;
   weeks.forEach((w,wi)=>{
@@ -664,7 +723,6 @@ function courseBody(c,k,locked){
 }
 
 function renderCourses(){
-  PROMPTS=[];
   let html="";
   TERMS.forEach(t=>{
     html+=`<div class="term-h"><h2>${t.name}</h2><small>${t.dates}</small>${t.locked?'<small class="lock">locked for logging · fully readable</small>':''}</div>`;
@@ -676,12 +734,12 @@ function renderCourses(){
     });
   });
   view.innerHTML=html;
-  view.querySelectorAll("button.head").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.c; openCourses[id]=!openCourses[id]; store.set("roi4_open",openCourses); render(); }; });
+  view.querySelectorAll("button.head").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.c; openCourses[id]=!openCourses[id]; store.set("roi5_open",openCourses); render(); }; });
   bindInputs();
 }
 
 function bindInputs(){
-  view.querySelectorAll("button.wh[data-wk]").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.wk; const el=b.parentElement; const now=!el.classList.contains("open"); el.classList.toggle("open"); openWeeks[id]=now; store.set("roi4_wk",openWeeks); }; });
+  view.querySelectorAll("button.wh[data-wk]").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.wk; const el=b.parentElement; const now=!el.classList.contains("open"); el.classList.toggle("open"); openWeeks[id]=now; store.set("roi5_wk",openWeeks); }; });
   view.querySelectorAll(".chk").forEach(ch=>{ ch.onchange=()=>{ S.checks[ch.dataset.k]=ch.checked;
     if(ch.checked){ award(10); touchStreak(); logEv((ch.dataset.code||"item")+" done · +10 xp","hot"); flash("Done ✓ +10 xp"); }
     save(); render(); }; });
@@ -697,10 +755,10 @@ function bindInputs(){
   view.querySelectorAll("button[data-copy]").forEach(b=>{ b.onclick=()=>{ const t=PROMPTS[b.dataset.copy];
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>flash("Copied — paste to your examiner")); }
     else { const ta=document.querySelector("#gen-"+b.dataset.copy+" textarea"); ta.select(); try{document.execCommand("copy"); flash("Copied — paste to your examiner");}catch(e){} } }; });
-  view.querySelectorAll("input[data-plc]").forEach(ch=>{ ch.onchange=()=>{ S.plc.right[ch.dataset.plc]=ch.checked; save(); }; });
-  const rv=view.querySelector("button[data-plreveal]"); if(rv) rv.onclick=()=>{ S.plc.revealed=true; save(); logEv("MAT101-PLACEMENT01 answers revealed — self-check honestly","hot"); render(); };
-  const lg=view.querySelector("button[data-pllog]"); if(lg) lg.onclick=()=>{ const res=placementScore(); S.scores["diag:MAT 101"]=res.pct; S.plc.logged=true; award(50); touchStreak();
-    logEv("MAT101-PLACEMENT01 logged · "+res.pct+"%"+(res.weak.length?" · repair plan issued":" · clean sweep"),"hot"); flash("Placement logged · "+res.pct+"%"); save(); render(); };
+  view.querySelectorAll("input[data-plc]").forEach(ch=>{ ch.onchange=()=>{ const [code,idx]=ch.dataset.plc.split("|"); plcState(code).right[idx]=ch.checked; save(); }; });
+  view.querySelectorAll("button[data-plreveal]").forEach(b=>{ b.onclick=()=>{ const code=b.dataset.plreveal; plcState(code).revealed=true; save(); logEv(PLC[code].title+" answers revealed — self-check honestly","hot"); render(); }; });
+  view.querySelectorAll("button[data-pllog]").forEach(b=>{ b.onclick=()=>{ const code=b.dataset.pllog; const res=placementScore(code); S.scores["diag:"+code]=res.pct; plcState(code).logged=true; award(50); touchStreak();
+    logEv(PLC[code].title+" logged · "+res.pct+"%"+(res.weak.length?" · repair plan issued":" · clean sweep"),"hot"); flash("Placement logged · "+res.pct+"%"); save(); render(); }; });
 }
 
 function renderDash(){
@@ -728,7 +786,7 @@ function renderDash(){
     <div class="note">Every day: ${ANCHORS}.</div>
   </div>
   <div class="panel"><div class="ph">Due</div>
-    ${shown.length? shown.map(n=>`<div class="next-card ${n.od?'od':''}"><span class="cc">${n.cc}</span><span style="flex:1">${n.tx}</span><span class="duechip">${n.od?'overdue · was '+fdate(n.due):'due '+fdate(n.due)}</span><button data-go="${n.id}">Go</button></div>`).join("") : `<div class="note">Nothing due right now. ${ph.p==="term"?"This week is clear — work ahead if you want; the calendar will bring Week "+(Math.min(curWeek()+2,10))+" to you on "+fdate(wkDate(Math.min(curWeek()+1,9),0))+".":"The term calendar takes over on Aug 9."}</div>`}
+    ${shown.length? shown.map(n=>`<div class="next-card ${n.od?'od':''}"><span class="cc">${n.cc}</span><span style="flex:1">${n.tx}</span><span class="duechip">${n.od?'overdue · was '+fdate(n.due):'due '+fdate(n.due)}</span><button data-go="${n.id}">Go</button></div>`).join("") : `<div class="note">Nothing due right now. ${ph.p==="term"?"This week is clear — work ahead if you want; the calendar brings the next week to you on "+fdate(wkDate(Math.min(curWeek()+1,9),0))+".":"The term calendar takes over on Aug 9."}</div>`}
     ${due.length>7? `<div class="note">+ ${due.length-7} more in Courses.</div>`:""}
     <div class="note">Order is real: overdue first, then by date, with Stabilization outranking coursework — Constitution 17. Deadlines: written work Saturdays, quizzes Fridays, finals in exam week Oct 18–24.</div>
   </div>
@@ -746,9 +804,9 @@ function renderDash(){
     ${reps.length? reps.map(r=>`<div class="repair-item">▸ ${r.label} (${r.v})</div>`).join("") : `<div class="note">Empty. When a score lands under 80 it waits here — patch it, retest, cleared. Misses are fuel, not verdicts.</div>`}
   </div>
   <div class="panel"><div class="ph">Event log</div>
-    <div id="eventlog" aria-live="polite">${S.log.map(e=>`<div><span class="t">${e.t}</span><span class="${e.cls||''}">${e.msg}</span></div>`).join("")||'<div><span class="t">--:--:--</span>System ready. First due date: Aug 8 — placements and matriculation.</div>'}</div>
+    <div id="eventlog" aria-live="polite">${S.log.map(e=>`<div><span class="t">${e.t}</span><span class="${e.cls||''}">${e.msg}</span></div>`).join("")||'<div><span class="t">--:--:--</span>System ready. First due date: Aug 8 — three placements and matriculation.</div>'}</div>
   </div>`;
-  view.querySelectorAll("button[data-go]").forEach(b=>{ b.onclick=()=>{ openCourses[b.dataset.go]=true; store.set("roi4_open",openCourses);
+  view.querySelectorAll("button[data-go]").forEach(b=>{ b.onclick=()=>{ openCourses[b.dataset.go]=true; store.set("roi5_open",openCourses);
     document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v==="courses")); cur="courses"; render(); window.scrollTo(0,0); }; });
 }
 
@@ -791,6 +849,7 @@ function renderCharter(){
 }
 
 function render(){
+  PROMPTS=[];
   if(cur==="dash") renderDash();
   else if(cur==="courses") renderCourses();
   else if(cur==="transcript") renderTranscript();
