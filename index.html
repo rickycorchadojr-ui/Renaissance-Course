@@ -33,9 +33,15 @@ nav button:focus-visible{outline:2px solid var(--phos); outline-offset:2px;}
 .kv span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
 .bar{height:10px; border:1px solid var(--phos-dim); margin-top:10px; position:relative; background:#07120a; border-radius:2px;}
 .bar i{position:absolute; inset:0; width:0%; background:linear-gradient(90deg,var(--phos-dark),var(--phos)); transition:width .5s;}
-.next-card{border:1px solid var(--phos-dim); background:var(--panel2); padding:12px 14px; margin-bottom:10px; border-radius:3px;
-  display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+.todaydate{font-family:"VT323",monospace; font-size:28px; color:var(--phos); line-height:1.15;}
+.phase{color:var(--muted); font-size:13px; margin:2px 0 10px;}
+.plan li{list-style:none; padding:4px 0 4px 20px; position:relative; font-size:14px; border-bottom:1px solid #0d1c10;}
+.plan li::before{content:"▸"; position:absolute; left:2px; color:var(--phos-dim);}
+.next-card{border:1px solid var(--phos-dim); background:var(--panel2); padding:11px 13px; margin-bottom:9px; border-radius:3px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+.next-card.od{border-color:var(--amber);}
 .next-card .cc{color:var(--phos); font-weight:700; min-width:78px;}
+.next-card .duechip{font-size:12px; color:var(--muted); white-space:nowrap;}
+.next-card.od .duechip{color:var(--amber);}
 .next-card button{margin-left:auto; background:var(--phos-dark); border:1px solid var(--phos-dim); color:var(--phos); font-family:inherit; font-size:13px; padding:7px 12px; cursor:pointer; border-radius:2px;}
 .next-card button:hover{background:var(--phos-dim); color:var(--bg);}
 .term-h{display:flex; align-items:baseline; gap:10px; margin:20px 0 8px; flex-wrap:wrap;}
@@ -61,8 +67,11 @@ details.grading summary::before{content:"▸ "; color:var(--phos-dim);}
 details[open].grading summary::before{content:"▾ ";}
 details.grading .gtxt{padding:8px 0 0 14px; color:var(--paper);}
 .week{border:1px solid var(--phos-dark); border-radius:3px; margin-bottom:8px; background:var(--panel2);}
-.week>button.wh{width:100%; text-align:left; background:none; border:0; color:var(--paper); font-family:inherit; font-size:14px; padding:11px 13px; cursor:pointer; display:flex; gap:10px; align-items:center;}
+.week.od{border-left:3px solid var(--amber);}
+.week.now{border-left:3px solid var(--phos);}
+.week>button.wh{width:100%; text-align:left; background:none; border:0; color:var(--paper); font-family:inherit; font-size:14px; padding:11px 13px; cursor:pointer; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
 .week>button.wh:focus-visible{outline:2px solid var(--phos); outline-offset:-2px;}
+.week .wdates{color:var(--muted); font-size:12px;}
 .week .dots{margin-left:auto; color:var(--phos-dim); letter-spacing:2px; font-size:12px;}
 .week .dots .on{color:var(--phos);}
 .wk-body{display:none; padding:2px 13px 12px; border-top:1px dashed var(--phos-dark);}
@@ -71,7 +80,11 @@ details.grading .gtxt{padding:8px 0 0 14px; color:var(--paper);}
 .task:last-child{border-bottom:0;}
 .task .chk{width:19px; height:19px; accent-color:#3dfc72; cursor:pointer; margin-top:2px; flex:none;}
 .task .tx{flex:1; font-size:14px;}
-.task .tag{color:var(--phos-dim); font-size:11px; white-space:nowrap; margin-top:3px;}
+.task .meta{display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex:none;}
+.task .tag{color:var(--phos-dim); font-size:11px; white-space:nowrap;}
+.due{font-size:11px; color:var(--muted); white-space:nowrap;}
+.due.od{color:var(--amber);}
+.due.now{color:var(--phos);}
 .qwrap{flex:1;}
 .qrow{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;}
 .qrow input[type=number]{width:64px; background:#07120a; border:1px solid var(--phos-dim); color:var(--paper); font-family:inherit; padding:5px 7px; font-size:14px; border-radius:2px;}
@@ -82,8 +95,6 @@ details.grading .gtxt{padding:8px 0 0 14px; color:var(--paper);}
 .gen{display:none; margin-top:8px;}
 .gen.show{display:block;}
 .gen textarea{width:100%; height:150px; background:#050c07; color:var(--paper); border:1px solid var(--phos-dim); font-family:inherit; font-size:12.5px; padding:8px; border-radius:2px;}
-.gen .note{margin-top:4px;}
-/* placement */
 .plc{border:1px solid var(--phos-dim); border-radius:3px; background:var(--panel2); padding:12px 14px; margin:12px 0;}
 .plc h3{font-family:"VT323",monospace; font-size:22px; color:var(--phos); margin-bottom:6px;}
 .plc .dom{font-family:"VT323",monospace; font-size:18px; color:var(--phos); margin:12px 0 4px;}
@@ -125,7 +136,7 @@ details.grading .gtxt{padding:8px 0 0 14px; color:var(--paper);}
 </header>
 
 <nav>
-  <button data-v="dash" class="on">Dashboard</button>
+  <button data-v="dash" class="on">Today</button>
   <button data-v="courses">Courses</button>
   <button data-v="transcript">Transcript</button>
   <button data-v="library">Library</button>
@@ -145,7 +156,57 @@ const store = {
 };
 const PASS = 80;
 
-/* ================= THE PLACEMENT EXAM — real questions, in the site ================= */
+/* ================= THE ACADEMIC CALENDAR — the engine of the whole site =================
+   Matriculation: Jul 26 – Aug 8, 2026.  Term I: Aug 9 (Sun) – Oct 17 (Sat), ten weeks.
+   Weeks run Sunday–Saturday. Problem sets and written work are due Saturday of their week.
+   Quizzes are Friday — assessment day. Finals and defenses land in the Examination and
+   Repair Week, Oct 18–24. Matriculation items are due Aug 8. This mirrors the charter. */
+const T1START = new Date(2026,7,9);
+const MATRIC  = new Date(2026,6,26);
+const EXAM_S  = new Date(2026,9,18), EXAM_E = new Date(2026,9,24);
+function strip(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function wkDate(i,off){ return new Date(2026,7,9+i*7+off); }
+function fdate(d){ return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); }
+function fshort(d){ return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}); }
+function todayD(){ return strip(new Date()); }
+function curWeek(){ const dd=Math.floor((todayD()-strip(T1START))/864e5); return dd<0? -1 : Math.floor(dd/7); }
+function phase(){
+  const t=todayD();
+  if(t<strip(MATRIC)) return {p:"before", label:"Matriculation begins "+fdate(MATRIC)+". Term I begins "+fdate(T1START)+"."};
+  if(t<strip(T1START)) return {p:"matric", label:"Matriculation · "+fshort(MATRIC)+" – Aug 8 · Term I begins "+fdate(T1START)};
+  const w=curWeek();
+  if(w<=9) return {p:"term", w, label:"Term I · Week "+(w+1)+" of 10 · "+fshort(wkDate(w,0))+" – "+fshort(wkDate(w,6))};
+  if(t<=strip(EXAM_E)) return {p:"exam", label:"Examination and Repair Week · Oct 18 – 24 · finals, juries, defenses, repairs"};
+  return {p:"post", label:"Term I complete · Term II begins Oct 25"};
+}
+/* due-date helpers: numeric week n (1-based) → Sat of that week; 0 → Aug 8 (matriculation);
+   quizzes → Fri; finals → exam week; "w"/"m"/"s" → recurring chips, never overdue */
+function dueForWeekTask(wi, isQuiz){ return wkDate(wi, isQuiz?5:6); }
+function dueForItem(n){ return n===0? new Date(2026,7,8) : wkDate(n-1,6); }
+function dueChip(d, done){
+  if(done) return `<span class="due">done</span>`;
+  const t=todayD();
+  if(t>strip(d)) return `<span class="due od">overdue · was ${fdate(d)}</span>`;
+  const w=curWeek();
+  const inThisWeek = w>=0 && strip(d)<=strip(wkDate(Math.min(w,9),6));
+  return `<span class="due ${inThisWeek?'now':''}">due ${fdate(d)}</span>`;
+}
+function recChip(kind){ return `<span class="due">${kind==="w"?"every week":kind==="m"?"every month":"standing"}</span>`; }
+
+/* ===== The daily timetable — the charter's real week, day by day ===== */
+const DAYPLAN = [
+ ["Light mixed review over coffee","Batch cooking, 7:00–9:00","House, car and workspace reset","Money and admin review","Weekly tutorial or discussion, 11:30","Afternoon: reading, walking, recovery","Inner Council + plan the week, 3:30","No new projects tonight"],
+ ["4:30–7:00 · MAT 101 deep block — lecture and examples","8:00–11:00 · Paid art and commissions","11:00 · Sales contacts","1:00 · MUS 101 theory and ear","2:45 · CSC 101 lab","4:30 · Strength","Evening · Shadow Ledger, prep tomorrow"],
+ ["4:30–7:00 · CSC 101 deep block","8:00–12:00 · Stabilization — GA, documents, DMV, job search","1:00–3:00 · Creative Enterprise","3:15 · Keyboard and ear training","4:15 · Walk","Evening · Cook, file paperwork, ledger"],
+ ["4:30–7:00 · MAT 101 problem set","8:00–11:00 · Art and portfolio production","11:00 · Sales contacts","12:30 · Composition studio","2:15 · CSC 101 project","4:30 · Strength","Evening · Low-stimulation review"],
+ ["4:30–6:30 · MAT 101 cumulative review","6:45 · Musicianship","8:00–12:00 · Stabilization follow-up","1:00–3:00 · Creative Enterprise","3:15 · Python problem set","Evening · Cooking + inner work"],
+ ["4:30–7:00 · CSC 101 deep work","8:00–10:00 · MAT 101 weekly quiz — assessment day","10:15 · Tutorial prep","11:30 · Oral defense of one piece of work","1:30 · Composition studio","3:15 · QTR 090 read-only review","4:30 · Strength","Evening · Weekly review"],
+ ["4:30–7:00 · Integrated math + Python project","8:00–10:00 · Finish and deliver visual work","10:30 · Composition studio","1:30 · Export scores, audio, code","3:15 · Weekly jury","4:15 · Public post of the week","Early shutdown"],
+];
+const MATRICPLAN = ["Record baselines — sleep, food, money, environment","Stand up the container: binder, calendar, one spreadsheet","Set the workspace and clean the car","Tue/Thu 8:00–12:00 · Agency block — GA, birth certificate, Social Security, DMV","Take the three placement diagnostics (they are in Courses)","Install Anki, first 20 cards","Set the sleep window: 8:30p – 4:00a","No formal coursework yet — that starts Aug 9"];
+const ANCHORS = "Anki 20 minutes, first thing · one finished thing before shutdown · sleep window holds, 8:30p – 4:00a";
+
+/* ================= PLACEMENT EXAM (real, embedded) ================= */
 const DOMS = [
  {name:"Arithmetic and order of operations", repair:"§1.1 — drill until fluent before Week 1"},
  {name:"Fractions, ratios and percents", repair:"§1.1–1.3 with extra fraction drills in Week 1"},
@@ -189,50 +250,50 @@ const PQ = [
  {d:5,q:"An equity curve rises $600 over 12 trading days. Average rate of change per day?", a:"$50 per day"},
 ];
 
-/* ================= EXAM OFFICE — every assessment generates its real material on demand ================= */
-function matQuizPrompt(n, cumEnd, sec, topic){
-return "Act as my strict closed-book examiner for OpenStax Algebra and Trigonometry 2e.\n" +
-"Write a 20-question cumulative quiz covering sections 1.1 through " + cumEnd + ", weighted about 60% toward this week (" + sec + ": " + topic + ").\n" +
-"Mix: 12 computation, 5 applied word problems (use futures-trading contexts where natural — ticks, reward-to-risk, drawdown), 3 short explain-why questions.\n" +
+/* ================= EXAM OFFICE PROMPTS ================= */
+function matQuizPrompt(n,cumEnd,sec,topic){
+return "Act as my strict closed-book examiner for OpenStax Algebra and Trigonometry 2e.\n"+
+"Write a 20-question cumulative quiz covering sections 1.1 through "+cumEnd+", weighted about 60% toward this week ("+sec+": "+topic+").\n"+
+"Mix: 12 computation, 5 applied word problems (use futures-trading contexts where natural — ticks, reward-to-risk, drawdown), 3 short explain-why questions.\n"+
 "Show the questions only, numbered. Start a 30-minute clock when I say begin. When I say done, grade strictly out of 100, then show a full answer key with worked solutions, and tell me exactly which sections to repair.";
 }
 function matMidPrompt(){
-return "Act as my strict closed-book examiner for OpenStax Algebra and Trigonometry 2e.\n" +
-"Write a 40-question MIDTERM covering sections 1.1 through 2.4, mixed difficulty: 24 computation, 10 applied word problems (futures-trading contexts welcome), 6 explain-why.\n" +
+return "Act as my strict closed-book examiner for OpenStax Algebra and Trigonometry 2e.\n"+
+"Write a 40-question MIDTERM covering sections 1.1 through 2.4: 24 computation, 10 applied word problems (futures-trading contexts welcome), 6 explain-why.\n"+
 "Questions only, numbered. 60-minute clock from when I say begin. When I say done: strict score out of 100, full worked answer key, and a repair list by section.";
 }
 function matFinalPrompt(){
-return "Act as my strict closed-book examiner for MAT 101 (OpenStax Algebra and Trigonometry 2e, sections 1.1 through 4.2).\n" +
-"Write a 50-question FINAL EXAM across the whole course: 28 computation, 14 applied problems (trading contexts welcome), 8 explain-why.\n" +
+return "Act as my strict closed-book examiner for MAT 101 (OpenStax Algebra and Trigonometry 2e, sections 1.1 through 4.2).\n"+
+"Write a 50-question FINAL EXAM across the whole course: 28 computation, 14 applied problems (trading contexts welcome), 8 explain-why.\n"+
 "Questions only, numbered. 90-minute clock from when I say begin. When I say done: strict score out of 100, full worked answer key, and a repair list by section.";
 }
 function cscCheckPrompt(build){
-return "I am going to paste my Python code for this week's build: " + build + ".\n" +
-"Act as an oral examiner. First have me explain the code line by line in my own words. Then ask 8 probing questions, one at a time — edge cases, why this structure, what input breaks it, what I would change. No hints while I answer.\n" +
+return "I am going to paste my Python code for this week's build: "+build+".\n"+
+"Act as an oral examiner. First have me explain the code line by line in my own words. Then ask 8 probing questions, one at a time — edge cases, why this structure, what input breaks it, what I would change. No hints while I answer.\n"+
 "Then score me 0–100 with specific reasons and list exactly what to repair.";
 }
 function cscFinalPrompt(){
-return "I am going to walk you through my Trade Analyzer v1 (CS50P final project).\n" +
-"Act as a project examiner: have me explain every function unaided, then stress-test me — malformed CSVs, division-by-zero cases, commission handling, why each metric formula is right.\n" +
+return "I am going to walk you through my Trade Analyzer v1 (CS50P final project).\n"+
+"Act as a project examiner: have me explain every function unaided, then stress-test me — malformed CSVs, division-by-zero cases, commission handling, why each metric formula is right.\n"+
 "Ask one question at a time, 10 questions total. Then score 0–100 with reasons and a repair list.";
 }
 function musTestPrompt(topic){
-return "Act as my music theory and ear-training examiner. This week's topic: " + topic + ".\n" +
-"Give me a 15-item test: spelling and identification in text (for example, 'Treble clef, note on the second line — name it' or 'Spell the F major triad'), plus aural items where you tell me exactly what to play at my keyboard and what to identify by ear.\n" +
+return "Act as my music theory and ear-training examiner. This week's topic: "+topic+".\n"+
+"Give me a 15-item test: spelling and identification in text (for example, 'Treble clef, note on the second line — name it' or 'Spell the F major triad'), plus aural items where you tell me exactly what to play at my keyboard and what to identify by ear.\n"+
 "One item at a time. When I say done, grade 0–100 with corrections and what to drill next.";
 }
 function musJuryPrompt(){
-return "Act as a conservatory jury panel for a first-term musicianship student.\n" +
-"Test me across the whole term: note naming, rhythm, major scales, intervals, triads, scale degrees, harmonic function, cadences, phrase structure. Mix written-style items with keyboard tasks you dictate (I will play and report). 20 items, one at a time.\n" +
+return "Act as a conservatory jury panel for a first-term musicianship student.\n"+
+"Test me across the whole term: note naming, rhythm, major scales, intervals, triads, scale degrees, harmonic function, cadences, phrase structure. Mix written-style items with keyboard tasks you dictate (I will play and report). 20 items, one at a time.\n"+
 "Then score 0–100, name my three weakest skills, and prescribe the repair plan.";
 }
 function defensePrompt(course){
-return "Act as my Oxford-style tutor for " + course + ". Ask me the ten tutorial questions about my submitted work, one at a time, pressing hard where my answers are weak:\n" +
-"1 What did you attempt? 2 Why that method? 3 Where did you become uncertain? 4 What error did you make? 5 What assumption did you use? 6 Could another method work? 7 Explain the result without notes. 8 What changes if one condition changes? 9 What did this teach you? 10 What needs repair next week?\n" +
+return "Act as my Oxford-style tutor for "+course+". Ask me the ten tutorial questions about my submitted work, one at a time, pressing hard where my answers are weak:\n"+
+"1 What did you attempt? 2 Why that method? 3 Where did you become uncertain? 4 What error did you make? 5 What assumption did you use? 6 Could another method work? 7 Explain the result without notes. 8 What changes if one condition changes? 9 What did this teach you? 10 What needs repair next week?\n"+
 "Then score the defense 0–100 with reasons.";
 }
 function juryGeneric(kind){
-return "Act as a strict but fair review panel for my " + kind + ".\n" +
+return "Act as a strict but fair review panel for my "+kind+".\n"+
 "I will describe or share the work. Press on intent versus execution, ask one question at a time (8 total), then score 0–100 with specific feedback and the repair list.";
 }
 
@@ -247,7 +308,7 @@ const MATW = [
  {sec:"§2.7", end:"2.7", t:"Inequalities and absolute value", ps:"the odd exercises at the end of §2.7, plus drawdown and account-limit problems", ex:"Explain interval notation to a trader using drawdown limits."},
  {sec:"§3.1–3.2", end:"3.2", t:"Functions, domain and range", ps:"the odd exercises at the end of §3.1 and §3.2", ex:"What is a function? One trading example, one non-function, and why."},
  {sec:"§3.3 + §4.1–4.2", end:"4.2", t:"Rates of change and linear models", ps:"the odd exercises at the end of §3.3, §4.1 and §4.2, plus modeling your equity curve as a line", ex:"Interpret the slope of your equity curve as a rate of change."},
- {sec:"Everything", end:"4.2", t:"Review and exams", ps:"your error log, reworked fresh until every item passes", ex:"One page: the five ideas that organize this whole course.", noquiz:true},
+ {sec:"Everything", end:"4.2", t:"Review week", ps:"your error log, reworked fresh until every item passes", ex:"One page: the five ideas that organize this whole course.", noquiz:true},
 ];
 const CSCW = [
  {lec:"Lecture 0 — Functions, variables", pset:"CS50P Problem Set 0", b:"an MNQ tick-value calculator"},
@@ -277,74 +338,77 @@ const MUSW = [
 function C(code,cr,title,desc,prereq,spine,kind,extra){ return Object.assign({code,cr,title,desc,prereq,spine,kind},extra||{}); }
 
 const TERMS = [
-{ id:"T1", name:"Term I — Foundations", dates:"Aug 9 – Oct 17", locked:false, pnp:true,
-  note:"Term I is simply Pass — the MIT and Caltech first-year rule. Full standards, zero grade anxiety.",
+{ id:"T1", name:"Term I — Foundations", dates:"Aug 9 – Oct 17 · exams Oct 18–24", locked:false, pnp:true,
+  note:"Term I is simply Pass — the MIT and Caltech first-year rule. Every task below carries its real due date. Work ahead any time; the dates set the floor.",
   courses:[
+  C("ORI 000",0,"Matriculation","The two setup weeks that make Aug 9 possible. Everything here is due before the first day of class.","None.",
+    [["The charter, Week 0A–0B",false]], "lab",
+    {items:[["ORI000-CNT1","Stand up the container: one binder, one calendar, one spreadsheet",0],["ORI000-WSP1","Set the workspace and clean the car",0],["ORI000-SLP1","Set the sleep window: 8:30p – 4:00a",0],["ORI000-DG01","Take all three placement diagnostics, below in each course",0],["ORI000-D1R1","Record the Day 1 statement and baselines",0]]}),
   C("MAT 101",4,"Foundations of Algebraic Reasoning",
     "Arithmetic through functions, straight through the book in order. This course covers chapters 1–4; the same book continues as MAT 112 next term (chapters 5–13). One text, two courses — the Calc I / Calc II pattern.",
-    "None. The placement exam below sets your true starting point.",
+    "None. The placement exam below sets your true starting point — due by Aug 8.",
     [["OpenStax — Algebra and Trigonometry 2e",true]], "mat", {placement:true}),
   C("CSC 101",4,"Python and Computational Thinking I",
     "Harvard's CS50P in full — its lectures and its actual problem sets — plus one trading build a week that applies each lecture.",
-    "None. Diagnostic: attempt Problem Set 2 cold. Score 80+ and Weeks 1–3 run at review speed.",
+    "None. Diagnostic due by Aug 8: attempt Problem Set 2 cold. Score 80+ and Weeks 1–3 run at review speed.",
     [["Harvard CS50P",true]], "csc",
-    {diag:{code:"CSC101-PLACEMENT01", label:"Diagnostic — attempt CS50P Problem Set 2 cold (the real one, on their site), 60 minutes. Log what you scored yourself out of 100. Not graded — it just sets your pace.", qkey:"diag:CSC 101"}}),
+    {diag:{code:"CSC101-PLACEMENT01", label:"Diagnostic — attempt CS50P Problem Set 2 cold (the real one, on Harvard's site), 60 minutes. Log what you scored yourself out of 100. Not graded — it sets your pace.", qkey:"diag:CSC 101"}}),
   C("MUS 101",2,"Musicianship, Keyboard and Ear Training I",
     "Notation to phrase structure through Open Music Theory, with a daily keyboard and ear prescription, ending in a jury.",
-    "None.",
+    "None. Diagnostic due by Aug 8.",
     [["Open Music Theory",true],["Alfred's Basic Adult All-in-One (piano method)",false]], "mus",
     {diag:{code:"MUS101-PLACEMENT01", label:"Diagnostic — tap Get exam for a 15-item note-naming and rhythm check. Not graded.", qkey:"diag:MUS 101", prompt: musTestPrompt("placement check: note naming on both clefs, simple rhythm echo, and finding notes at the keyboard")},
      daily:"Daily, six days a week, 60 minutes: technique 15 · reading 10 · rhythm 10 · ear and singing 10 · repertoire 15."}),
   C("CMP 101",2,"Composition Studio I",
-    "Four finished miniatures and one revision, each through the full cycle: idea → sketch → draft → critique → revision → export.",
+    "Four finished miniatures and one revision, each through the full cycle: idea → sketch → draft → critique → revision → export. Each milestone has its week.",
     "Alongside MUS 101.",
     [["Schoenberg — Fundamentals of Musical Composition",false]], "items",
-    {items:[["CMP101-M01","Write Miniature No. 1 — 8 to 16 measures"],["CMP101-M02","Write Miniature No. 2 — melody with accompaniment"],["CMP101-M03","Write Miniature No. 3 — contrasting A and B material"],["CMP101-M04","Write Miniature No. 4 — a complete 60–90 second piece"],["CMP101-REV1","Revise one earlier miniature after critique"],["CMP101-EXP1","Export score and audio for every piece"]],
+    {items:[["CMP101-M01","Write Miniature No. 1 — 8 to 16 measures",2],["CMP101-M02","Write Miniature No. 2 — melody with accompaniment",4],["CMP101-M03","Write Miniature No. 3 — contrasting A and B material",6],["CMP101-M04","Write Miniature No. 4 — a complete 60–90 second piece",8],["CMP101-REV1","Revise one earlier miniature after critique",9],["CMP101-EXP1","Export score and audio for every piece",10]],
      finlabel:"Studio jury", finPrompt: juryGeneric("four composition miniatures (Composition Studio I)"),
      note:"Graded on completion, intent, response to feedback, and improvement — never on pretending beginner music is masterwork."}),
   C("CRE 101",2,"Creative Enterprise Practicum I",
-    "Your art practice run as the economic engine of the year: standardized offers, tracked outreach, finished work monthly, one owned-product prototype.",
+    "Your art practice run as the economic engine of the year. Offers and tracker land in the first two weeks; the outreach and publishing rhythm is weekly after that.",
     "None — you enter as a working professional.",
     [["Lisa Congdon — Art, Inc.",false],["Austin Kleon — Show Your Work!",false]], "items",
-    {items:[["CRE101-OF01","Publish three standardized art offers"],["CRE101-OF02","Publish one commercial-art offer"],["CRE101-TRK1","Get the lead and follow-up tracker live"],["CRE101-OUT1","Ten personalized contacts, five weekdays, every week"],["CRE101-PUB1","One portfolio or sales post every week"],["CRE101-WRK1","Two finished visual works each month"],["CRE101-PRD1","Prototype one digital product"],["CRE101-EX01","Write a monthly objection-analysis memo"],["CRE101-LOG1","Keep the time and revenue record"]],
+    {items:[["CRE101-OF01","Publish three standardized art offers",1],["CRE101-TRK1","Get the lead and follow-up tracker live",1],["CRE101-OF02","Publish one commercial-art offer",2],["CRE101-OUT1","Ten personalized contacts, five weekdays","w"],["CRE101-PUB1","One portfolio or sales post","w"],["CRE101-WRK1","Two finished visual works","m"],["CRE101-EX01","Objection-analysis memo","m"],["CRE101-PRD1","Prototype one digital product",8],["CRE101-LOG1","Keep the time and revenue record","s"]],
      finlabel:"Portfolio review", finPrompt: juryGeneric("commercial art portfolio and sales process (Creative Enterprise I)"),
      note:"Revenue is recorded, not solely graded — customers are not fully controllable."}),
   C("HPS 101",1,"Human Performance and Self-Governance Lab",
     "The biological and psychological lab that keeps everything else possible. A process course — never a moral judgment.",
     "None.",
     [["Mind Over Mood — Greenberger + Padesky",false],["Starting Strength — Rippetoe",false],["Salt, Fat, Acid, Heat — Nosrat",false]], "items",
-    {items:[["HPS101-AUD1","Finish the 14-day food audit"],["HPS101-MEA1","Establish six permanent meals"],["HPS101-CK01","Batch-cook once a week"],["HPS101-STR1","Three strength sessions a week"],["HPS101-SLP1","Keep the sleep log — 8:30p to 4:00a window"],["HPS101-ANG1","Write and use the anger-interruption card"],["HPS101-FEA1","One controlled fear exposure a week"],["HPS101-LED1","Shadow Ledger, five days a week"],["HPS101-MED1","Inventory the medical and dental open loops"]],
+    {items:[["HPS101-ANG1","Write the anger-interruption card",1],["HPS101-MED1","Inventory the medical and dental open loops",1],["HPS101-AUD1","Finish the 14-day food audit",2],["HPS101-MEA1","Establish six permanent meals",4],["HPS101-CK01","Batch-cook once","w"],["HPS101-STR1","Three strength sessions","w"],["HPS101-FEA1","One controlled fear exposure","w"],["HPS101-LED1","Shadow Ledger, five days","w"],["HPS101-SLP1","Keep the sleep log — 8:30p to 4:00a window","s"]],
      finlabel:"Quarter review", finPrompt: juryGeneric("human-performance quarter: sleep, food, strength, and regulation records"),
      note:"You are never graded for feeling angry, frightened, or discouraged."}),
   C("AIM 101",1,"AI Methods and Research Tooling",
     "Prompting, verification, and AI-as-examiner — the skill that powers every Get exam button in this site.",
     "None.",
     [["Anthropic + OpenAI official prompt docs",true]], "items",
-    {items:[["AIM101-LIB1","Start your personal prompt library"],["AIM101-EX01","Write positive and negative example prompts"],["AIM101-TPL1","Save structured-output templates"],["AIM101-SOC1","Use the Socratic-examiner workflow once"],["AIM101-VER1","Write your verification protocol for AI claims"],["AIM101-POL1","Sign your personal AI-use policy — the AI Rule"]],
+    {items:[["AIM101-POL1","Sign your personal AI-use policy — the AI Rule",1],["AIM101-LIB1","Start your personal prompt library",1],["AIM101-EX01","Write positive and negative example prompts",2],["AIM101-SOC1","Use the Socratic-examiner workflow once",2],["AIM101-TPL1","Save structured-output templates",3],["AIM101-VER1","Write your verification protocol for AI claims",3]],
      finlabel:"Policy defense", finPrompt: defensePrompt("AIM 101 — my AI-use policy and prompt library"),
      note:"AI may explain, examine, and review after your attempt. It may not do work you cannot explain."}),
   C("RDG 101",1,"Reading Protocol",
-    "Adler's inspectional and analytical method, with Anki as the retention layer under every course. A book a week, divided by structure.",
+    "Adler's inspectional and analytical method, with Anki as the retention layer under every course.",
     "None.",
     [["How to Read a Book — Adler + Van Doren",false],["Anki",true]], "items",
-    {items:[["RDG101-ANK1","Install Anki and make your first 20 cards"],["RDG101-ANK2","Run the daily 20-minute review streak"],["RDG101-INS1","Practice one inspectional-reading pass"],["RDG101-LOG1","Start the book-per-week log"],["RDG101-BRF1","Write a one-page brief for each finished book"],["RDG101-DIV1","Divide each book by structure, not even time blocks"]],
+    {items:[["RDG101-ANK1","Install Anki and make your first 20 cards",0],["RDG101-INS1","Practice one inspectional-reading pass",1],["RDG101-LOG1","Start the book-per-week log",1],["RDG101-BRF1","A one-page brief per finished book","w"],["RDG101-ANK2","The daily 20-minute review","s"],["RDG101-DIV1","Divide each book by structure, not even time blocks","s"]],
      finlabel:"Method defense", finPrompt: defensePrompt("RDG 101 — my reading and retention method"),
      note:"Anki is infrastructure. Twenty minutes daily, first thing."}),
   C("QTR 090",0,"Trading Systems Maintenance Lab",
     "Read-only custody of the live systems while the foundations get built. Not a doorway into bot reconstruction.",
     "Standing systems only.",
     [["Your locked risk protocol",false]], "lab",
-    {items:[["QTR090-LCK1","Three accounts on identical locked risk settings"],["QTR090-REC1","Settings recorded in writing"],["QTR090-REV1","Weekly read-only log review, ten weeks"],["QTR090-PRT1","Zero unauthorized edits to protected bot files"],["QTR090-C16","No daily profit target — Constitution 16"]]}),
+    {items:[["QTR090-LCK1","Three accounts on identical locked risk settings",0],["QTR090-REC1","Settings recorded in writing",0],["QTR090-REV1","Read-only log review","w"],["QTR090-PRT1","Zero unauthorized edits to protected bot files","s"],["QTR090-C16","No daily profit target — Constitution 16","s"]]}),
   C("STB 090",0,"Stabilization Lab",
-    "The open loops that make everything else physically possible. Outranks every academic course until closed — Constitution 17.",
+    "The open loops that make everything else physically possible. Outranks every academic course until closed — Constitution 17. Government timelines slip; your deadline is to have every loop initiated and tracked by Aug 8.",
     "None. Front-loaded.",
     [["Your open-loops ledger",false]], "lab",
-    {items:[["STB090-LED1","Write the open-loops ledger"],["STB090-GA01","Initiate General Assistance"],["STB090-BC01","Request the birth certificate (Merced)"],["STB090-SS01","Request Social Security documentation"],["STB090-DMV1","Check DMV status"],["STB090-JOB1","Run job-search sprints in the Tue/Thu blocks"],["STB090-MED1","Queue medical and dental appointments"]]}),
+    {items:[["STB090-LED1","Write the open-loops ledger",0],["STB090-GA01","Initiate General Assistance",0],["STB090-BC01","Request the birth certificate (Merced)",0],["STB090-SS01","Request Social Security documentation",0],["STB090-DMV1","Check DMV status",0],["STB090-JOB1","Job-search sprints in the Tue/Thu blocks","w"],["STB090-MED1","Queue medical and dental appointments",1]]}),
 ]},
 { id:"T2", name:"Term II — Methods", dates:"Oct 25 – Jan 2", locked:true,
   note:"Locked for logging until Term I clears — but everything is readable now. Letter grades begin here.",
   courses:[
-  C("MAT 112",4,"Functions, Precalculus and Modeling","The same OpenStax book, chapters 5–13: polynomials, exponentials, logs, systems, and the trigonometry chapters. MAT 101 finishes the book's first half; this finishes it.","MAT 101.",[["OpenStax — Algebra and Trigonometry 2e, ch. 5–13",true]],"locked"),
+  C("MAT 112",4,"Functions, Precalculus and Modeling","The same OpenStax book, chapters 5–13: polynomials, exponentials, logs, systems, and the trigonometry chapters.","MAT 101.",[["OpenStax — Algebra and Trigonometry 2e, ch. 5–13",true]],"locked"),
   C("DSC 110",4,"Computational and Inferential Thinking","Berkeley's Data 8 in full — textbook, labs, projects — run on your own trade data. Berkeley's real sequence puts this before probability theory.","CSC 101.",[["Berkeley Data 8 — inferentialthinking.com",true]],"locked"),
   C("MUS 112",2,"Harmony, Ear Training and Keyboard II","Diatonic harmony and voice leading through a standard conservatory text.","MUS 101 jury.",[["Kostka + Payne — Tonal Harmony",false]],"locked"),
   C("CMP 112",2,"Composition Studio II","A two-to-five minute piano or chamber work through the full studio cycle.","CMP 101.",[["Schoenberg, continued",false]],"locked"),
@@ -397,54 +461,57 @@ const HONOR = ["Attempt every problem set in full before opening any answer key.
 const TUTORIAL = ["What did you attempt?","Why did you choose that method?","Where did you become uncertain?","What error did you make?","What assumption did you use?","Could another method work?","Can you explain the result without notes?","What would change if one condition changed?","What did the assignment teach you?","What requires repair next week?"];
 
 /* ================= STATE ================= */
-let S = store.get("roi3_state", {checks:{}, scores:{}, xp:0, log:[], lastDay:null, streak:0, plc:{revealed:false, right:{}, logged:false}});
-function save(){ store.set("roi3_state", S); }
-function today(){ return new Date().toISOString().slice(0,10); }
-function touchStreak(){ const t=today(); if(S.lastDay===t) return; const y=new Date(Date.now()-864e5).toISOString().slice(0,10); S.streak=(S.lastDay===y)?S.streak+1:1; S.lastDay=t; }
+let S = store.get("roi4_state", {checks:{}, scores:{}, xp:0, log:[], lastDay:null, streak:0, plc:{revealed:false, right:{}, logged:false}});
+function save(){ store.set("roi4_state", S); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function touchStreak(){ const t=todayISO(); if(S.lastDay===t) return; const y=new Date(Date.now()-864e5).toISOString().slice(0,10); S.streak=(S.lastDay===y)?S.streak+1:1; S.lastDay=t; }
 function logEv(msg,cls){ const t=new Date().toTimeString().slice(0,8); S.log.unshift({t,msg,cls}); if(S.log.length>90) S.log.length=90; }
 function flash(msg){ const f=document.getElementById("flash"); f.textContent=msg; f.style.display="block"; clearTimeout(f._t); f._t=setTimeout(()=>f.style.display="none",1900); }
-function award(xp){ const before=rank(); S.xp+=xp; if(rank()!==before){ logEv("RANK UP ▸ "+rank(),"hot"); setTimeout(()=>flash("RANK UP ▸ "+rank()),400);} }
+function award(xp){ const before=rank(); S.xp+=xp; if(rank()!==before){ logEv("Rank up · "+rank(),"hot"); setTimeout(()=>flash("RANK UP ▸ "+rank()),400);} }
 function rank(){ let r=RANKS[0][1]; for(const [x,t] of RANKS) if(S.xp>=x) r=t; return r; }
 
-/* ================= TASK GENERATION ================= */
-let PROMPTS = [];
-function P(text){ PROMPTS.push(text); return PROMPTS.length-1; }
+/* ================= TASKS + SCHEDULE ================= */
+let PROMPTS=[];
+function P(t){ PROMPTS.push(t); return PROMPTS.length-1; }
 
 function courseWeeks(c){
   const CO=c.code.replace(/\s/g,""); const W=n=>CO+"-W"+String(n).padStart(2,"0");
   const weeks=[];
   if(c.kind==="mat"){
     MATW.forEach((w,i)=>{ const n=i+1; const tasks=[
-      {type:"chk", code:W(n)+"-R01", tx:"Read "+w.sec+" and drop the key ideas into Anki."},
-      {type:"chk", code:W(n)+"-PS01", tx:"Do "+w.ps+". Full attempt before checking any answers — they are in your book."},
-      {type:"chk", code:W(n)+"-EX01", tx:"Write 300–500 words: "+w.ex},
+      {type:"chk", code:W(n)+"-R01", tx:"Read "+w.sec+" and drop the key ideas into Anki.", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-PS01", tx:"Do "+w.ps+". Full attempt before checking any answers — they are in your book.", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-EX01", tx:"Write 300–500 words: "+w.ex, due:dueForWeekTask(i,false)},
     ];
-    if(!w.noquiz) tasks.push({type:"quiz", code:W(n)+(w.mid?"-MID":"-Q01"), tx:(w.mid?"Midterm — 40 questions, 60 minutes, everything so far.":"Quiz — 20 questions, 30 minutes, everything so far."), qkey:c.code+"#q"+n, p:P(w.mid? matMidPrompt() : matQuizPrompt(n, w.end, w.sec, w.t))});
-    weeks.push({title:"Week "+n+" · "+w.t, tasks});});
+    if(!w.noquiz) tasks.push({type:"quiz", code:W(n)+(w.mid?"-MID":"-Q01"), tx:(w.mid?"Midterm — Friday. 40 questions, 60 minutes, everything so far.":"Quiz — Friday. 20 questions, 30 minutes, everything so far."), qkey:c.code+"#q"+n, due:dueForWeekTask(i,true), p:P(w.mid?matMidPrompt():matQuizPrompt(n,w.end,w.sec,w.t))});
+    weeks.push({title:"Week "+n, sub:w.t, wi:i, tasks});});
   } else if(c.kind==="csc"){
-    CSCW.forEach((w,i)=>{ const n=i+1; weeks.push({title:"Week "+n+" · "+w.lec.replace(/Lecture \d+ — /,""), tasks:[
-      {type:"chk", code:W(n)+"-R01", tx:"Watch "+w.lec+" and note the key moves into Anki."},
-      {type:"chk", code:W(n)+"-PS01", tx:"Do "+w.pset+" — the real one on Harvard's site. Full attempt before any help."},
-      {type:"chk", code:W(n)+"-B01", tx:"Build "+w.b+"."},
-      {type:"chk", code:W(n)+"-EX01", tx:"Code journal, 150 words: what broke, why, and the fix."},
-      {type:"quiz", code:W(n)+"-Q01", tx:"Concept check — explain your build line by line, examined.", qkey:c.code+"#q"+n, p:P(cscCheckPrompt(w.b))},
+    CSCW.forEach((w,i)=>{ const n=i+1; weeks.push({title:"Week "+n, sub:w.lec.replace(/Lecture \d+ — /,""), wi:i, tasks:[
+      {type:"chk", code:W(n)+"-R01", tx:"Watch "+w.lec+" and note the key moves into Anki.", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-PS01", tx:"Do "+w.pset+" — the real one on Harvard's site. Full attempt before any help.", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-B01", tx:"Build "+w.b+".", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-EX01", tx:"Code journal, 150 words: what broke, why, and the fix.", due:dueForWeekTask(i,false)},
+      {type:"quiz", code:W(n)+"-Q01", tx:"Concept check — Friday. Explain your build line by line, examined.", qkey:c.code+"#q"+n, due:dueForWeekTask(i,true), p:P(cscCheckPrompt(w.b))},
     ]});});
   } else if(c.kind==="mus"){
     MUSW.forEach((w,i)=>{ const n=i+1; const tasks=[
-      {type:"chk", code:W(n)+"-R01", tx:"Read the Open Music Theory chapter: "+w.t+"."},
-      {type:"chk", code:W(n)+"-W01", tx:"Do "+w.w+"."},
-      {type:"chk", code:W(n)+"-KB01", tx:"Keyboard: "+w.kb+"."},
+      {type:"chk", code:W(n)+"-R01", tx:"Read the Open Music Theory chapter: "+w.t+".", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-W01", tx:"Do "+w.w+".", due:dueForWeekTask(i,false)},
+      {type:"chk", code:W(n)+"-KB01", tx:"Keyboard: "+w.kb+".", due:dueForWeekTask(i,false)},
     ];
-    if(w.q) tasks.push({type:"quiz", code:W(n)+"-Q01", tx:"Test — "+w.q+".", qkey:c.code+"#q"+n, p:P(musTestPrompt(w.t))});
-    weeks.push({title:"Week "+n+" · "+w.t, tasks});});
+    if(w.q) tasks.push({type:"quiz", code:W(n)+"-Q01", tx:"Test — Friday. "+w.q+".", qkey:c.code+"#q"+n, due:dueForWeekTask(i,true), p:P(musTestPrompt(w.t))});
+    weeks.push({title:"Week "+n, sub:w.t, wi:i, tasks});});
   } else if(c.items){
-    weeks.push({title:"The work", tasks:c.items.map(it=>({type:"chk", code:it[0], tx:it[1]}))});
+    weeks.push({title:"The work", sub:"", wi:null, tasks:c.items.map(it=>{
+      const d=it[2];
+      return (typeof d==="number") ? {type:"chk", code:it[0], tx:it[1], due:dueForItem(d)} : {type:"chk", code:it[0], tx:it[1], rec:d};
+    })});
   }
   return weeks;
 }
 function flatChecks(c){ const out=[]; courseWeeks(c).forEach(w=>w.tasks.forEach(t=>{ if(t.type==="chk") out.push(t); })); return out; }
 
-/* ================= GRADING — one sentence, details on demand ================= */
+/* ================= GRADING ================= */
 const GW={work:.40,quiz:.30,fin:.20,def:.10};
 function courseCalc(c){
   const chks=flatChecks(c); let done=0; chks.forEach((t,i)=>{ if(S.checks[c.code+"#c"+i]) done++; });
@@ -474,9 +541,37 @@ function repairList(){
   return out;
 }
 
+/* ================= THE DUE LIST — real authority, from real dates ================= */
+function dueList(){
+  const out=[]; const t=todayD(); const w=curWeek(); const weekEnd = w>=0? strip(wkDate(Math.min(w,9),6)) : strip(new Date(2026,7,8));
+  const t1=TERMS[0];
+  // placements first if not done
+  if(!S.plc.logged) out.push({cc:"MAT 101", tx:"Take the placement exam — 32 real questions, sitting in the course.", id:"MAT101", due:new Date(2026,7,8), prio:1});
+  t1.courses.forEach(c=>{
+    if(c.diag && S.scores[c.diag.qkey]==null) out.push({cc:c.code, tx:"Run the diagnostic ("+c.diag.code+").", id:c.code.replace(/\s/g,""), due:new Date(2026,7,8), prio:1});
+    const chks=flatChecks(c);
+    chks.forEach((task,i)=>{
+      if(S.checks[c.code+"#c"+i]) return;
+      if(task.rec) return; // recurring lives in the day plan, not the deadline list
+      if(!task.due) return;
+      const d=strip(task.due);
+      if(d<=weekEnd) out.push({cc:c.code, tx:task.tx, id:c.code.replace(/\s/g,""), due:task.due, prio:(c.code==="STB 090"||c.code==="ORI 000")?0:2, od:d<t});
+    });
+    // quizzes due
+    courseWeeks(c).forEach(wk=>wk.tasks.forEach(task=>{
+      if(task.type!=="quiz") return;
+      if(S.scores[task.qkey]!=null) return;
+      const d=strip(task.due);
+      if(d<=weekEnd) out.push({cc:c.code, tx:task.tx, id:c.code.replace(/\s/g,""), due:task.due, prio:2, od:d<t});
+    }));
+  });
+  out.sort((a,b)=> (b.od?1:0)-(a.od?1:0) || a.due-b.due || a.prio-b.prio);
+  return out;
+}
+
 /* ================= RENDER ================= */
 const view=document.getElementById("view");
-let cur="dash", openCourses=store.get("roi3_open",{}), openWeeks=store.get("roi3_wk",{});
+let cur="dash", openCourses=store.get("roi4_open",{}), openWeeks=store.get("roi4_wk",{});
 
 function gradingDetails(){
   return `<details class="grading"><summary>How grading works (tap if you care)</summary><div class="gtxt">
@@ -492,20 +587,19 @@ function quizCell(qkey, sc, diag){
 function genBlock(pIdx, kind){
   return `<div class="qrow" style="margin-top:6px"><button class="genbtn" data-gen="${pIdx}">Get ${kind}</button></div>
   <div class="gen" id="gen-${pIdx}"><textarea readonly>${PROMPTS[pIdx]}</textarea>
-  <div class="qrow"><button class="genbtn" data-copy="${pIdx}">Copy</button><span class="note" style="margin:0">Paste this to Claude or ChatGPT — your examiner writes the real thing on the spot, fresh every time, so there is no answer key to peek at. That is the whole exam office.</span></div></div>`;
+  <div class="qrow"><button class="genbtn" data-copy="${pIdx}">Copy</button><span class="note" style="margin:0">Paste this to Claude or ChatGPT — your examiner writes the real thing on the spot, fresh every time, so there is no answer key to peek at.</span></div></div>`;
 }
 
-/* ---- placement exam UI ---- */
+/* ---- placement (embedded) ---- */
 function placementHTML(){
   const p=S.plc;
   let h=`<div class="plc"><h3>MAT101-PLACEMENT01 — the real thing, right here</h3>
-  <div class="note" style="margin-top:0">32 questions, six domains, aim for 60 minutes, closed book. It is diagnostic — it cannot hurt you, it only places you. Work on paper, then reveal the answers and check yourself honestly.</div>`;
+  <div class="note" style="margin-top:0">32 questions, six domains, aim for 60 minutes, closed book. Due by ${fdate(new Date(2026,7,8))}. Diagnostic — it cannot hurt you, it only places you. Work on paper, then reveal the answers and check yourself honestly.</div>`;
   let lastD=-1;
   PQ.forEach((it,i)=>{
     if(it.d!==lastD){ h+=`<div class="dom">${DOMS[it.d].name}</div>`; lastD=it.d; }
     h+=`<div class="pq"><div>${i+1}. ${it.q}</div>`;
-    if(p.revealed){ h+=`<div class="ans">Answer: ${it.a}</div>
-      <label><input type="checkbox" data-plc="${i}" ${p.right[i]?"checked":""}> I got this one right</label>`; }
+    if(p.revealed){ h+=`<div class="ans">Answer: ${it.a}</div><label><input type="checkbox" data-plc="${i}" ${p.right[i]?"checked":""}> I got this one right</label>`; }
     h+=`</div>`;
   });
   if(!p.revealed){ h+=`<div class="qrow" style="margin-top:12px"><button class="pl-btn" data-plreveal="1">I am done — show the answers</button></div>`; }
@@ -534,8 +628,8 @@ function courseBody(c,k,locked){
   if(c.kind!=="lab") h+=gradingDetails();
   if(c.daily) h+=`<div class="note" style="margin-bottom:8px">${c.daily}</div>`;
   if(c.placement) h+=placementHTML();
-  if(c.diag){ h+=`<div class="plc"><h3>${c.diag.code}</h3><div class="note" style="margin-top:0">${c.diag.label}</div>${quizCell(c.diag.qkey, S.scores[c.diag.qkey], true)}${c.diag.prompt? genBlock(P(c.diag.prompt),"exam"):""}</div>`; }
-  const weeks=courseWeeks(c);
+  if(c.diag){ h+=`<div class="plc"><h3>${c.diag.code}</h3><div class="note" style="margin-top:0">${c.diag.label} Due by ${fdate(new Date(2026,7,8))}.</div>${quizCell(c.diag.qkey, S.scores[c.diag.qkey], true)}${c.diag.prompt? genBlock(P(c.diag.prompt),"exam"):""}</div>`; }
+  const weeks=courseWeeks(c); const cw=curWeek();
   let ci=0;
   weeks.forEach((w,wi)=>{
     const wid=c.code.replace(/\s/g,"")+"-wk"+wi;
@@ -543,40 +637,30 @@ function courseBody(c,k,locked){
     let done=0;
     const inner=w.tasks.map(t=>{
       if(t.type==="chk"){ const key=c.code+"#c"+ci; ci++; const ck=!!S.checks[key]; if(ck)done++;
-        return `<div class="task"><input type="checkbox" class="chk" data-k="${key}" data-code="${t.code}" ${ck?"checked":""} aria-label="done"><div class="tx">${t.tx}</div><div class="tag">${t.code}</div></div>`; }
+        const chip = t.rec? recChip(t.rec) : dueChip(t.due, ck);
+        return `<div class="task"><input type="checkbox" class="chk" data-k="${key}" data-code="${t.code}" ${ck?"checked":""} aria-label="done"><div class="tx">${t.tx}</div><div class="meta"><span class="tag">${t.code}</span>${chip}</div></div>`; }
       const sc=S.scores[t.qkey]; if(sc!=null&&sc>=PASS)done++;
-      return `<div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx">${t.tx}</div>${quizCell(t.qkey,sc)}${genBlock(t.p, t.code.includes("MID")?"midterm":"quiz")}</div><div class="tag">${t.code}</div></div>`;
+      return `<div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx">${t.tx}</div>${quizCell(t.qkey,sc)}${genBlock(t.p, t.code.includes("MID")?"midterm":"quiz")}</div><div class="meta"><span class="tag">${t.code}</span>${dueChip(t.due, sc!=null&&sc>=PASS)}</div></div>`;
     }).join("");
     const dots=Array.from({length:total},(_,i)=>`<span class="${i<done?'on':''}">●</span>`).join("");
-    const open = openWeeks[wid] ?? null;
-    weeks[wi]._done = done===total;
-    h+=`<div class="week" data-wid="${wid}" data-open="${open===null?'auto':open?'1':'0'}"><button class="wh" data-wk="${wid}">${w.title}<span class="dots">${dots}</span></button><div class="wk-body">${inner}</div></div>`;
+    const dates = w.wi==null? "" : `<span class="wdates">${fshort(wkDate(w.wi,0))} – ${fshort(wkDate(w.wi,6))}</span>`;
+    const isNow = w.wi!=null && w.wi===cw;
+    const isOd = w.wi!=null && cw>w.wi && done<total;
+    const userOpen = openWeeks[wid];
+    const open = userOpen===true || (userOpen===undefined && (w.wi==null ? true : (cw<0? w.wi===0 : isNow)));
+    h+=`<div class="week ${open?'open':''} ${isNow?'now':''} ${isOd?'od':''}"><button class="wh" data-wk="${wid}">${w.title}${w.sub?" · "+w.sub:""} ${dates}<span class="dots">${dots}</span></button><div class="wk-body">${inner}</div></div>`;
   });
   if(c.kind!=="lab"){
     const finlabel=c.finlabel||"Final exam";
     const fp = c.finPrompt? c.finPrompt : (c.kind==="mat"? matFinalPrompt() : c.kind==="csc"? cscFinalPrompt() : musJuryPrompt());
-    h+=`<div class="week open"><button class="wh" style="cursor:default">Examination</button><div class="wk-body" style="display:block">
-    <div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx"><b style="color:var(--phos)">${finlabel}</b> — closed book, everything.</div>${quizCell("f:"+c.code,S.scores["f:"+c.code])}${genBlock(P(fp),"exam")}</div></div>
-    <div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx"><b style="color:var(--phos)">Oral defense</b> — the ten questions, out loud, unaided.</div>${quizCell("d:"+c.code,S.scores["d:"+c.code])}${genBlock(P(defensePrompt(c.code+" — "+c.title)),"defense")}</div></div>
+    const examChip = `<span class="due ${curWeek()>=10?'now':''}">exam week · Oct 18–24</span>`;
+    h+=`<div class="week open"><button class="wh" style="cursor:default">Examination <span class="wdates">Oct 18 – 24</span></button><div class="wk-body" style="display:block">
+    <div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx"><b style="color:var(--phos)">${finlabel}</b> — closed book, everything.</div>${quizCell("f:"+c.code,S.scores["f:"+c.code])}${genBlock(P(fp),"exam")}</div><div class="meta">${examChip}</div></div>
+    <div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx"><b style="color:var(--phos)">Oral defense</b> — the ten questions, out loud, unaided.</div>${quizCell("d:"+c.code,S.scores["d:"+c.code])}${genBlock(P(defensePrompt(c.code+" — "+c.title)),"defense")}</div><div class="meta">${examChip}</div></div>
     </div></div>`;
   }
   if(c.note) h+=`<div class="note">${c.note}</div>`;
   return h;
-}
-
-function autoOpenWeeks(){
-  document.querySelectorAll(".week[data-open]").forEach(w=>{
-    const mode=w.dataset.open;
-    if(mode==="1") w.classList.add("open");
-    else if(mode==="auto"){
-      // open the first week that is not fully done
-      const parent=w.parentElement;
-      if(!parent._autoDone){
-        const dots=w.querySelectorAll(".dots span"); const on=w.querySelectorAll(".dots .on");
-        if(on.length<dots.length){ w.classList.add("open"); parent._autoDone=true; }
-      }
-    }
-  });
 }
 
 function renderCourses(){
@@ -592,13 +676,12 @@ function renderCourses(){
     });
   });
   view.innerHTML=html;
-  view.querySelectorAll("button.head").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.c; openCourses[id]=!openCourses[id]; store.set("roi3_open",openCourses); render(); }; });
-  autoOpenWeeks();
+  view.querySelectorAll("button.head").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.c; openCourses[id]=!openCourses[id]; store.set("roi4_open",openCourses); render(); }; });
   bindInputs();
 }
 
 function bindInputs(){
-  view.querySelectorAll("button.wh[data-wk]").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.wk; const el=b.parentElement; const now=!el.classList.contains("open"); el.classList.toggle("open"); openWeeks[id]=now; store.set("roi3_wk",openWeeks); }; });
+  view.querySelectorAll("button.wh[data-wk]").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.wk; const el=b.parentElement; const now=!el.classList.contains("open"); el.classList.toggle("open"); openWeeks[id]=now; store.set("roi4_wk",openWeeks); }; });
   view.querySelectorAll(".chk").forEach(ch=>{ ch.onchange=()=>{ S.checks[ch.dataset.k]=ch.checked;
     if(ch.checked){ award(10); touchStreak(); logEv((ch.dataset.code||"item")+" done · +10 xp","hot"); flash("Done ✓ +10 xp"); }
     save(); render(); }; });
@@ -620,27 +703,34 @@ function bindInputs(){
     logEv("MAT101-PLACEMENT01 logged · "+res.pct+"%"+(res.weak.length?" · repair plan issued":" · clean sweep"),"hot"); flash("Placement logged · "+res.pct+"%"); save(); render(); };
 }
 
-/* ---- next up ---- */
-function nextUp(){
-  const out=[];
-  const t1=TERMS[0];
-  for(const c of t1.courses){
-    if(c.placement && !S.plc.logged){ out.push({cc:c.code, tx:"Take the placement exam — 32 real questions, sitting right in the course.", id:c.code.replace(/\s/g,"")}); continue; }
-    if(c.diag && S.scores[c.diag.qkey]==null){ out.push({cc:c.code, tx:"Run the diagnostic: "+c.diag.label.split(".")[0]+".", id:c.code.replace(/\s/g,"")}); continue; }
-    const chks=flatChecks(c); let found=null;
-    for(let i=0;i<chks.length;i++){ if(!S.checks[c.code+"#c"+i]){ found=chks[i]; break; } }
-    if(found) out.push({cc:c.code, tx:found.tx, id:c.code.replace(/\s/g,"")});
-  }
-  return out.slice(0,4);
-}
-
 function renderDash(){
+  const ph=phase();
+  const now=new Date();
+  const dateLine=now.toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric"});
+  const dow=now.getDay();
+  let plan;
+  if(ph.p==="before"){ plan=["Tonight, write one line: Matriculation begins after sleep.","Then close the university for the night."]; }
+  else if(ph.p==="matric"){ plan=MATRICPLAN; }
+  else if(ph.p==="exam"){ plan=["Finals, juries and defenses — the Examination panel inside each course","Repairs cleared before Term II","No new material this week"]; }
+  else if(ph.p==="post"){ plan=["Term I is complete. Term II unlocks Oct 25.","Winter reading and repair — see the Charter."]; }
+  else plan=DAYPLAN[dow];
+
+  const due=dueList(); const shown=due.slice(0,7);
   const t1=TERMS[0]; let earned=0, possible=0;
   t1.courses.forEach(c=>{ possible+=c.cr; const k=courseCalc(c); if(courseComplete(c,k)) earned+=c.cr; });
-  const reps=repairList(); const nx=nextUp();
+  const reps=repairList();
+
   view.innerHTML=`
-  <div class="panel"><div class="ph">Next up</div>
-    ${nx.length? nx.map(n=>`<div class="next-card"><span class="cc">${n.cc}</span><span style="flex:1">${n.tx}</span><button data-go="${n.id}">Go</button></div>`).join("") : `<div class="note">Everything current is done. Open Courses and pull the next week forward — or rest. Both count.</div>`}
+  <div class="panel">
+    <div class="todaydate">${dateLine}</div>
+    <div class="phase">${ph.label}</div>
+    <ul class="plan">${plan.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="note">Every day: ${ANCHORS}.</div>
+  </div>
+  <div class="panel"><div class="ph">Due</div>
+    ${shown.length? shown.map(n=>`<div class="next-card ${n.od?'od':''}"><span class="cc">${n.cc}</span><span style="flex:1">${n.tx}</span><span class="duechip">${n.od?'overdue · was '+fdate(n.due):'due '+fdate(n.due)}</span><button data-go="${n.id}">Go</button></div>`).join("") : `<div class="note">Nothing due right now. ${ph.p==="term"?"This week is clear — work ahead if you want; the calendar will bring Week "+(Math.min(curWeek()+2,10))+" to you on "+fdate(wkDate(Math.min(curWeek()+1,9),0))+".":"The term calendar takes over on Aug 9."}</div>`}
+    ${due.length>7? `<div class="note">+ ${due.length-7} more in Courses.</div>`:""}
+    <div class="note">Order is real: overdue first, then by date, with Stabilization outranking coursework — Constitution 17. Deadlines: written work Saturdays, quizzes Fridays, finals in exam week Oct 18–24.</div>
   </div>
   <div class="panel"><div class="ph">Student status</div>
     <div class="kv">
@@ -651,19 +741,14 @@ function renderDash(){
       <div><b style="${reps.length?'color:var(--amber)':''}">${reps.length}</b><span>repairs</span></div>
     </div>
     <div class="bar" aria-hidden="true"><i style="width:${possible?earned/possible*100:0}%"></i></div>
-    <div class="note">Term I · Aug 9 – Oct 17 · ${reps.length? "a few things in Repairs — normal, that is the system working":"good standing"}</div>
   </div>
   <div class="panel"><div class="ph">Repairs</div>
     ${reps.length? reps.map(r=>`<div class="repair-item">▸ ${r.label} (${r.v})</div>`).join("") : `<div class="note">Empty. When a score lands under 80 it waits here — patch it, retest, cleared. Misses are fuel, not verdicts.</div>`}
   </div>
-  <div class="panel"><div class="ph">Today</div>
-    <div style="font-size:14px">1 · Anki, 20 minutes. &nbsp;2 · The 4:30 deep block. &nbsp;3 · One finished thing before shutdown. &nbsp;4 · Sleep window holds — 8:30p to 4:00a.</div>
-    <div class="note">No daily profit target — Constitution 16. Stabilization outranks everything — Constitution 17.</div>
-  </div>
   <div class="panel"><div class="ph">Event log</div>
-    <div id="eventlog" aria-live="polite">${S.log.map(e=>`<div><span class="t">${e.t}</span><span class="${e.cls||''}">${e.msg}</span></div>`).join("")||'<div><span class="t">--:--:--</span>System ready. First move: the MAT 101 placement exam.</div>'}</div>
+    <div id="eventlog" aria-live="polite">${S.log.map(e=>`<div><span class="t">${e.t}</span><span class="${e.cls||''}">${e.msg}</span></div>`).join("")||'<div><span class="t">--:--:--</span>System ready. First due date: Aug 8 — placements and matriculation.</div>'}</div>
   </div>`;
-  view.querySelectorAll("button[data-go]").forEach(b=>{ b.onclick=()=>{ openCourses[b.dataset.go]=true; store.set("roi3_open",openCourses);
+  view.querySelectorAll("button[data-go]").forEach(b=>{ b.onclick=()=>{ openCourses[b.dataset.go]=true; store.set("roi4_open",openCourses);
     document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v==="courses")); cur="courses"; render(); window.scrollTo(0,0); }; });
 }
 
@@ -713,7 +798,7 @@ function render(){
   else renderCharter();
 }
 document.querySelectorAll("nav button").forEach(b=>{ b.onclick=()=>{ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); cur=b.dataset.v; render(); }; });
-logEv("Session start · "+today());
+logEv("Session start · "+todayISO());
 render();
 </script>
 </body>
