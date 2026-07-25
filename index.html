@@ -3,88 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Renaissance Operator Institute — Student Records</title>
+<title>Renaissance Operator Institute</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#060a06; --panel:#0a120b; --phos:#3dfc72; --phos-dim:#1c8a3f; --phos-dark:#0e3d1f;
-  --amber:#ffb454; --alert:#ff5c5c; --paper:#d8ffde; --muted:#5eae77;
+  --bg:#060a06; --panel:#0a120b; --panel2:#0c160e; --phos:#3dfc72; --phos-dim:#1c8a3f; --phos-dark:#0e3d1f;
+  --amber:#ffb454; --alert:#ff5c5c; --paper:#e2ffe8; --muted:#7cc492;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 html{-webkit-text-size-adjust:100%;}
-body{background:var(--bg); color:var(--paper); font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-size:14px; line-height:1.55; min-height:100vh;}
+body{background:var(--bg); color:var(--paper); font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-size:15px; line-height:1.6; min-height:100vh;}
 body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:99;
-  background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);}
-.wrap{max-width:980px; margin:0 auto; padding:16px 14px 90px;}
-header{border:1px solid var(--phos-dim); background:var(--panel); padding:14px 16px; margin-bottom:14px;}
-.logo{font-family:"VT323", monospace; font-size:34px; color:var(--phos); letter-spacing:1px; text-shadow:0 0 8px rgba(61,252,114,.45); line-height:1.1;}
-.logo .cur{display:inline-block; width:14px; height:24px; background:var(--phos); margin-left:6px; animation:blink 1.1s steps(1) infinite; vertical-align:-2px;}
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, transparent 1px 3px);}
+.wrap{max-width:860px; margin:0 auto; padding:16px 14px 90px;}
+header{padding:10px 2px 14px;}
+.logo{font-family:"VT323",monospace; font-size:36px; color:var(--phos); letter-spacing:1px; text-shadow:0 0 10px rgba(61,252,114,.4); line-height:1.05;}
+.logo .cur{display:inline-block; width:13px; height:24px; background:var(--phos); margin-left:6px; animation:blink 1.1s steps(1) infinite; vertical-align:-2px;}
 @keyframes blink{50%{opacity:0;}}
-.sub{color:var(--muted); font-size:12px; margin-top:4px; text-transform:uppercase; letter-spacing:.08em;}
-.motto{color:var(--phos-dim); font-size:12px; margin-top:8px;}
-nav{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
-nav button{font-family:inherit; font-size:13px; background:var(--panel); color:var(--muted); border:1px solid var(--phos-dark); padding:8px 12px; cursor:pointer; letter-spacing:.04em;}
-nav button.on{color:var(--phos); border-color:var(--phos-dim); background:#0d1a0f; text-shadow:0 0 6px rgba(61,252,114,.4);}
+.sub{color:var(--muted); font-size:13px; margin-top:6px;}
+nav{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px;}
+nav button{font-family:inherit; font-size:13px; background:var(--panel); color:var(--muted); border:1px solid var(--phos-dark); padding:9px 13px; cursor:pointer; border-radius:2px;}
+nav button.on{color:var(--phos); border-color:var(--phos-dim); background:#0d1a0f;}
 nav button:focus-visible{outline:2px solid var(--phos); outline-offset:2px;}
-.panel{border:1px solid var(--phos-dark); background:var(--panel); padding:14px 16px; margin-bottom:14px;}
-.ph{font-family:"VT323", monospace; font-size:22px; color:var(--phos); letter-spacing:1px; margin-bottom:10px;}
-.ph::before{content:"== "; color:var(--phos-dim);} .ph::after{content:" =="; color:var(--phos-dim);}
-.kv{display:flex; flex-wrap:wrap; gap:10px 26px;}
-.kv div{min-width:110px;}
+.panel{border:1px solid var(--phos-dark); background:var(--panel); padding:16px 18px; margin-bottom:14px; border-radius:3px;}
+.ph{font-family:"VT323",monospace; font-size:24px; color:var(--phos); letter-spacing:.5px; margin-bottom:10px;}
+.kv{display:flex; flex-wrap:wrap; gap:12px 28px;}
 .kv b{display:block; font-family:"VT323",monospace; font-size:30px; color:var(--phos); line-height:1;}
 .kv span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
-.bar{height:10px; border:1px solid var(--phos-dim); margin-top:6px; position:relative; background:#07120a;}
+.bar{height:10px; border:1px solid var(--phos-dim); margin-top:10px; position:relative; background:#07120a; border-radius:2px;}
 .bar i{position:absolute; inset:0; width:0%; background:linear-gradient(90deg,var(--phos-dark),var(--phos)); transition:width .5s;}
-.term-h{display:flex; align-items:baseline; gap:10px; margin:18px 0 8px; flex-wrap:wrap;}
-.term-h h2{font-family:"VT323",monospace; font-size:24px; color:var(--phos);}
+.next-card{border:1px solid var(--phos-dim); background:var(--panel2); padding:12px 14px; margin-bottom:10px; border-radius:3px;
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+.next-card .cc{color:var(--phos); font-weight:700; min-width:78px;}
+.next-card button{margin-left:auto; background:var(--phos-dark); border:1px solid var(--phos-dim); color:var(--phos); font-family:inherit; font-size:13px; padding:7px 12px; cursor:pointer; border-radius:2px;}
+.next-card button:hover{background:var(--phos-dim); color:var(--bg);}
+.term-h{display:flex; align-items:baseline; gap:10px; margin:20px 0 8px; flex-wrap:wrap;}
+.term-h h2{font-family:"VT323",monospace; font-size:26px; color:var(--phos);}
 .term-h small{color:var(--muted); font-size:12px;}
 .lock{color:var(--amber);}
-.course{border:1px solid var(--phos-dark); background:var(--panel); margin-bottom:10px;}
-.course>button.head{width:100%; text-align:left; background:none; border:0; color:inherit; font-family:inherit; padding:12px 14px; cursor:pointer; display:flex; gap:10px; align-items:center; font-size:14px; flex-wrap:wrap;}
+.course{border:1px solid var(--phos-dark); background:var(--panel); margin-bottom:10px; border-radius:3px;}
+.course>button.head{width:100%; text-align:left; background:none; border:0; color:inherit; font-family:inherit; padding:13px 15px; cursor:pointer; display:flex; gap:10px; align-items:center; font-size:15px; flex-wrap:wrap;}
 .course>button.head:focus-visible{outline:2px solid var(--phos); outline-offset:-2px;}
-.code{color:var(--phos); font-weight:700; min-width:84px;}
+.code{color:var(--phos); font-weight:700; min-width:82px;}
 .cred{margin-left:auto; color:var(--muted); font-size:12px; white-space:nowrap;}
-.grade-chip{font-family:"VT323",monospace; font-size:20px; padding:0 8px; border:1px solid var(--phos-dim); color:var(--phos); min-width:34px; text-align:center;}
-.grade-chip.np{color:var(--alert); border-color:var(--alert);}
+.grade-chip{font-family:"VT323",monospace; font-size:20px; padding:0 8px; border:1px solid var(--phos-dim); color:var(--phos); min-width:34px; text-align:center; border-radius:2px;}
 .grade-chip.lk{color:var(--amber); border-color:var(--amber);}
-.body{display:none; padding:0 14px 14px; border-top:1px dashed var(--phos-dark);}
+.body{display:none; padding:2px 15px 15px; border-top:1px dashed var(--phos-dark);}
 .course.open .body{display:block;}
-.spine{border-left:3px solid var(--phos-dim); padding:8px 10px; margin:12px 0; background:#0c160e; font-size:13px;}
+.spine{border-left:3px solid var(--phos-dim); padding:9px 12px; margin:12px 0; background:var(--panel2); font-size:14px; border-radius:0 3px 3px 0;}
 .spine b{color:var(--phos);}
-.free{color:var(--bg); background:var(--phos); font-size:10px; padding:0 4px; margin-left:6px; font-weight:700;}
-.cat{font-size:12px; color:var(--muted); margin-bottom:6px;}
-.assess{font-size:12px; color:var(--muted); margin-bottom:10px;}
-table{width:100%; border-collapse:collapse; font-size:13px;}
-th{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; text-align:left; padding:6px 6px; border-bottom:1px solid var(--phos-dark);}
-td{padding:6px 6px; border-bottom:1px solid #0d1c10; vertical-align:top;}
-tr.wh td{border-bottom:1px solid var(--phos-dark); color:var(--phos); font-family:"VT323",monospace; font-size:18px; padding-top:12px;}
-.wcode{color:var(--phos-dim); font-size:11px; white-space:nowrap;}
-.chk{width:18px; height:18px; accent-color:#3dfc72; cursor:pointer;}
-.qrow{display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
-.qrow input[type=number]{width:58px; background:#07120a; border:1px solid var(--phos-dim); color:var(--paper); font-family:inherit; padding:4px 6px; font-size:13px;}
-.qrow button{background:var(--phos-dark); border:1px solid var(--phos-dim); color:var(--phos); font-family:inherit; font-size:12px; padding:4px 8px; cursor:pointer;}
-.qrow button:hover{background:var(--phos-dim); color:var(--bg);}
-.stamp{font-family:"VT323",monospace; font-size:16px;}
+.free{color:var(--bg); background:var(--phos); font-size:10px; padding:1px 5px; margin-left:6px; font-weight:700; border-radius:2px;}
+.cat{font-size:13px; color:var(--muted); margin:10px 0 2px;}
+details.grading{margin:8px 0 12px; font-size:13px;}
+details.grading summary{cursor:pointer; color:var(--muted); list-style:none;}
+details.grading summary::before{content:"▸ "; color:var(--phos-dim);}
+details[open].grading summary::before{content:"▾ ";}
+details.grading .gtxt{padding:8px 0 0 14px; color:var(--paper);}
+.week{border:1px solid var(--phos-dark); border-radius:3px; margin-bottom:8px; background:var(--panel2);}
+.week>button.wh{width:100%; text-align:left; background:none; border:0; color:var(--paper); font-family:inherit; font-size:14px; padding:11px 13px; cursor:pointer; display:flex; gap:10px; align-items:center;}
+.week>button.wh:focus-visible{outline:2px solid var(--phos); outline-offset:-2px;}
+.week .dots{margin-left:auto; color:var(--phos-dim); letter-spacing:2px; font-size:12px;}
+.week .dots .on{color:var(--phos);}
+.wk-body{display:none; padding:2px 13px 12px; border-top:1px dashed var(--phos-dark);}
+.week.open .wk-body{display:block;}
+.task{display:flex; gap:10px; padding:9px 0; border-bottom:1px solid #0d1c10; align-items:flex-start;}
+.task:last-child{border-bottom:0;}
+.task .chk{width:19px; height:19px; accent-color:#3dfc72; cursor:pointer; margin-top:2px; flex:none;}
+.task .tx{flex:1; font-size:14px;}
+.task .tag{color:var(--phos-dim); font-size:11px; white-space:nowrap; margin-top:3px;}
+.qwrap{flex:1;}
+.qrow{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;}
+.qrow input[type=number]{width:64px; background:#07120a; border:1px solid var(--phos-dim); color:var(--paper); font-family:inherit; padding:5px 7px; font-size:14px; border-radius:2px;}
+.qrow button, .genbtn, .pl-btn{background:var(--phos-dark); border:1px solid var(--phos-dim); color:var(--phos); font-family:inherit; font-size:13px; padding:5px 10px; cursor:pointer; border-radius:2px;}
+.qrow button:hover, .genbtn:hover, .pl-btn:hover{background:var(--phos-dim); color:var(--bg);}
+.stamp{font-family:"VT323",monospace; font-size:17px; margin-left:4px;}
 .stamp.p{color:var(--phos);} .stamp.r{color:var(--amber);} .stamp.d{color:var(--muted);}
-.tr-table td,.tr-table th{padding:8px 6px;}
+.gen{display:none; margin-top:8px;}
+.gen.show{display:block;}
+.gen textarea{width:100%; height:150px; background:#050c07; color:var(--paper); border:1px solid var(--phos-dim); font-family:inherit; font-size:12.5px; padding:8px; border-radius:2px;}
+.gen .note{margin-top:4px;}
+/* placement */
+.plc{border:1px solid var(--phos-dim); border-radius:3px; background:var(--panel2); padding:12px 14px; margin:12px 0;}
+.plc h3{font-family:"VT323",monospace; font-size:22px; color:var(--phos); margin-bottom:6px;}
+.plc .dom{font-family:"VT323",monospace; font-size:18px; color:var(--phos); margin:12px 0 4px;}
+.plc .pq{padding:7px 0; border-bottom:1px solid #0d1c10; font-size:14px;}
+.plc .pq .ans{color:var(--phos); margin-top:3px;}
+.plc .pq label{display:flex; gap:8px; align-items:center; margin-top:4px; color:var(--muted); font-size:13px; cursor:pointer;}
+.plc .pq input{accent-color:#3dfc72; width:17px; height:17px;}
+.plc .result{border:1px solid var(--phos-dim); padding:10px 12px; margin-top:12px; border-radius:3px;}
+.plc .result b{color:var(--phos);}
+.plc .weak{color:var(--amber);}
+.tr-table{width:100%; border-collapse:collapse; font-size:14px;}
+.tr-table th{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; text-align:left; padding:7px 6px; border-bottom:1px solid var(--phos-dark);}
+.tr-table td{padding:8px 6px; border-bottom:1px solid #0d1c10; vertical-align:top;}
 .gpa-line{font-family:"VT323",monospace; font-size:26px; color:var(--phos); margin-top:10px;}
-#eventlog{border:1px solid var(--phos-dim); background:#050c07; padding:10px 12px; height:170px; overflow-y:auto; font-size:12px; color:var(--muted);}
+#eventlog{border:1px solid var(--phos-dim); background:#050c07; padding:10px 12px; height:150px; overflow-y:auto; font-size:12px; color:var(--muted); border-radius:3px;}
 #eventlog .t{color:var(--phos-dim); margin-right:8px;}
 #eventlog .hot{color:var(--phos);} #eventlog .warn{color:var(--amber);}
-.rulelist{counter-reset:r; font-size:13px;}
-.rulelist li{list-style:none; padding:5px 0 5px 34px; position:relative; border-bottom:1px solid #0d1c10;}
-.rulelist li::before{counter-increment:r; content:counter(r,decimal-leading-zero); position:absolute; left:0; color:var(--phos-dim); font-family:"VT323",monospace; font-size:18px;}
-.note{font-size:12px; color:var(--muted); margin-top:8px;}
-.repair-item{color:var(--amber); font-size:13px; padding:4px 0; border-bottom:1px solid #0d1c10;}
-.flash{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#0d1a0f; border:1px solid var(--phos); color:var(--phos); padding:8px 16px; font-family:"VT323",monospace; font-size:20px; z-index:120; display:none; text-shadow:0 0 8px rgba(61,252,114,.5);}
-.lib-term{font-family:"VT323",monospace; font-size:20px; color:var(--phos); margin:14px 0 6px;}
-.lib li{list-style:none; padding:4px 0 4px 18px; position:relative; font-size:13px; border-bottom:1px solid #0d1c10;}
+.rulelist{counter-reset:r; font-size:14px;}
+.rulelist li{list-style:none; padding:6px 0 6px 36px; position:relative; border-bottom:1px solid #0d1c10;}
+.rulelist li::before{counter-increment:r; content:counter(r,decimal-leading-zero); position:absolute; left:0; color:var(--phos-dim); font-family:"VT323",monospace; font-size:19px;}
+.note{font-size:13px; color:var(--muted); margin-top:8px;}
+.repair-item{color:var(--amber); font-size:14px; padding:5px 0; border-bottom:1px solid #0d1c10;}
+.flash{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#0d1a0f; border:1px solid var(--phos); color:var(--phos); padding:9px 18px; font-family:"VT323",monospace; font-size:21px; z-index:120; display:none; text-shadow:0 0 8px rgba(61,252,114,.5); border-radius:3px;}
+.lib-term{font-family:"VT323",monospace; font-size:21px; color:var(--phos); margin:16px 0 6px;}
+.lib li{list-style:none; padding:5px 0 5px 18px; position:relative; font-size:14px; border-bottom:1px solid #0d1c10;}
 .lib li::before{content:"▪"; position:absolute; left:2px; color:var(--phos-dim);}
-.carver{border:1px solid var(--amber); padding:10px 12px; margin-top:12px; font-size:13px;}
+.carver{border:1px solid var(--amber); padding:12px 14px; margin-top:14px; font-size:14px; border-radius:3px;}
 .carver b{color:var(--amber);}
 @media (prefers-reduced-motion:reduce){ .logo .cur{animation:none;} .bar i{transition:none;} }
-@media (max-width:640px){ .kv b{font-size:24px;} }
+@media (max-width:640px){ .kv b{font-size:24px;} .logo{font-size:30px;} }
 </style>
 </head>
 <body>
@@ -92,16 +121,15 @@ tr.wh td{border-bottom:1px solid var(--phos-dark); color:var(--phos); font-famil
 
 <header>
   <div class="logo">RENAISSANCE OPERATOR INSTITUTE<span class="cur"></span></div>
-  <div class="sub">Student Records System v2.0 · Student: RICKY · AY 2026–27 · One-Year Honors Foundation</div>
-  <div class="motto">MOTTO: "DO WHAT IS RIGHT IN FRONT OF YOU."</div>
+  <div class="sub">Ricky · Honors Foundation Year · 2026–27 &nbsp;·&nbsp; "Do what is right in front of you."</div>
 </header>
 
 <nav>
-  <button data-v="dash" class="on">[F1] DASHBOARD</button>
-  <button data-v="courses">[F2] COURSES</button>
-  <button data-v="transcript">[F3] TRANSCRIPT</button>
-  <button data-v="library">[F4] LIBRARY</button>
-  <button data-v="charter">[F5] CHARTER</button>
+  <button data-v="dash" class="on">Dashboard</button>
+  <button data-v="courses">Courses</button>
+  <button data-v="transcript">Transcript</button>
+  <button data-v="library">Library</button>
+  <button data-v="charter">Charter</button>
 </nav>
 
 <main id="view"></main>
@@ -109,501 +137,572 @@ tr.wh td{border-bottom:1px solid var(--phos-dark); color:var(--phos); font-famil
 <div class="flash" id="flash"></div>
 
 <script>
-/* ===== SAFE STORAGE (persists on GitHub Pages / local file; in-memory fallback in sandboxed previews) ===== */
+/* ===== Safe storage: persists on GitHub Pages or as a local file; memory-only in sandboxed previews ===== */
 const mem = {};
 const store = {
   get(k,d){ try{const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return (k in mem)?mem[k]:d;} },
   set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){mem[k]=v;} }
 };
-
-/* ===== GRADING — one simple system everywhere ===== */
 const PASS = 80;
-const GRADE_LINE = "GRADING ▸ WORK 40% (R + PS + EX all count) · QUIZZES 30% (weekly Q + midterm; placement is diagnostic, ungraded) · FINAL 20% · ORAL DEFENSE 10%. Pass gate " + PASS + ". A ≥90 · B ≥80 · C ≥70 · else NP. First-attempt honor standard applies (see CHARTER).";
 
-/* ===== DATA ===== */
-/* MAT 101 — strictly linear through OpenStax Algebra & Trigonometry 2e. The book drives the order. */
-const MATW = [
- {sec:"§1.1–1.2", t:"Real numbers · exponents + scientific notation",
-  ps:"End-of-section exercises §1.1–1.2, odd numbers — structured 10 fluency / 10 standard / 5 variation / 2 unfamiliar. Full attempt before any answer check.",
-  ex:"Why do the exponent rules follow from repeated multiplication? 300–500 words.",
-  q:"Timed 20-question cumulative quiz, closed book."},
- {sec:"§1.3–1.4", t:"Radicals + rational exponents · polynomials",
-  ps:"End-of-section exercises §1.3–1.4, odds, same 10/10/5/2 structure. Includes commission + R:R applications.",
-  ex:"When does √(a²) = |a|, and why? 300–500 words.",
-  q:"Timed 20Q cumulative quiz (weeks 1–2 material included)."},
- {sec:"§1.5–1.6", t:"Factoring · rational expressions",
-  ps:"End-of-section exercises §1.5–1.6, odds, 10/10/5/2. Error-analysis report on your ten worst misses so far.",
-  ex:"Explain factoring as un-distributing. Where do errors actually happen? 300–500 words.",
-  q:"Timed 20Q cumulative quiz."},
- {sec:"§2.1–2.2", t:"Coordinate plane + graphs · linear equations in one variable",
-  ps:"End-of-section exercises §2.1–2.2, odds, 10/10/5/2. Trading breakeven worksheet.",
-  ex:"What makes an equation linear? Give one non-example and show why it fails. 300–500 words.",
-  q:"Timed 20Q cumulative quiz."},
- {sec:"§2.3 (+2.4 skim)", t:"Models + applications · complex numbers (survey only)",
-  ps:"End-of-section exercises §2.3, odds, 10/10/5/2. Rearrange ten financial formulas.",
-  ex:"Translate one real trading situation into an equation. Defend every term. 300–500 words.",
-  q:"MIDTERM — closed book, 60 min, cumulative weeks 1–5.", mid:true},
- {sec:"§2.5–2.6", t:"Quadratics · other equation types",
-  ps:"End-of-section exercises §2.5–2.6, odds, 10/10/5/2.",
-  ex:"Why does the quadratic formula work? Sketch the completing-the-square argument. 300–500 words.",
-  q:"Timed 20Q cumulative quiz."},
- {sec:"§2.7", t:"Linear inequalities + absolute value inequalities",
-  ps:"End-of-section exercises §2.7, odds, 10/10/5/2. Drawdown + account-limit problem set.",
-  ex:"Explain interval notation to a trader using drawdown limits. 300–500 words.",
-  q:"Timed 20Q cumulative quiz."},
- {sec:"§3.1–3.2", t:"Functions + notation · domain and range",
-  ps:"End-of-section exercises §3.1–3.2, odds, 10/10/5/2.",
-  ex:"What is a function? One trading example, one non-function, and why. 300–500 words.",
-  q:"Timed 20Q cumulative quiz."},
- {sec:"§3.3 → §4.1–4.2", t:"Rates of change → linear functions + linear models",
-  ps:"End-of-section exercises §3.3, 4.1–4.2, odds, 10/10/5/2. Model your equity curve as a linear function.",
-  ex:"Interpret the slope of your equity curve as a rate of change. 300–500 words.",
-  q:"Timed 20Q cumulative quiz."},
- {sec:"Cumulative", t:"Review window — every section, error log closed out",
-  ps:"Portfolio of corrected errors: every ERR item reworked fresh and passed.",
-  ex:"One-page written summary: the five ideas that organize this whole course.",
-  q:null},
+/* ================= THE PLACEMENT EXAM — real questions, in the site ================= */
+const DOMS = [
+ {name:"Arithmetic and order of operations", repair:"§1.1 — drill until fluent before Week 1"},
+ {name:"Fractions, ratios and percents", repair:"§1.1–1.3 with extra fraction drills in Week 1"},
+ {name:"Signed numbers and expressions", repair:"§1.4–1.5 gets double time in Weeks 2–3"},
+ {name:"Linear equations and formulas", repair:"§2.2–2.3 gets double time in Weeks 4–5"},
+ {name:"Inequalities and interval notation", repair:"§2.7 gets double time in Week 7"},
+ {name:"Graphs, slope and functions", repair:"§3.1 and §4.1 get double time in Weeks 8–9"},
+];
+const PQ = [
+ {d:0,q:"17 + 6 × 4 = ?", a:"41 — multiply first: 17 + 24."},
+ {d:0,q:"(35 − 15) ÷ 4 + 3² = ?", a:"14 — 20 ÷ 4 = 5, plus 9."},
+ {d:0,q:"2.5 × 0.4 = ?", a:"1.0"},
+ {d:0,q:"1000 − 10³ ÷ 5 = ?", a:"800 — 10³ = 1000, ÷5 = 200, then subtract."},
+ {d:0,q:"√144 + 4² = ?", a:"28 — 12 + 16."},
+ {d:1,q:"3/4 + 5/8 = ?", a:"11/8, i.e. 1 3/8 — common denominator 8."},
+ {d:1,q:"2/3 × 9/10 = ?", a:"3/5 — 18/30 reduced."},
+ {d:1,q:"5/6 ÷ 1/3 = ?", a:"5/2, i.e. 2 1/2 — multiply by the reciprocal."},
+ {d:1,q:"What is 35% of 240?", a:"84"},
+ {d:1,q:"18 is what percent of 45?", a:"40%"},
+ {d:1,q:"A trade risks $50 to make $175. What is the reward-to-risk ratio?", a:"3.5 to 1"},
+ {d:2,q:"−7 + 12 − (−5) = ?", a:"10 — subtracting a negative adds."},
+ {d:2,q:"(−4)(−6) − 8 = ?", a:"16 — 24 minus 8."},
+ {d:2,q:"Simplify: 3x + 5 − 7x + 2", a:"−4x + 7"},
+ {d:2,q:"Simplify: 4(2a − 3) − (a + 6)", a:"7a − 18 — 8a − 12 − a − 6."},
+ {d:2,q:"Evaluate x² − 3x when x = −2", a:"10 — 4 + 6. Watch the sign: −3(−2) = +6."},
+ {d:3,q:"Solve: 3x − 7 = 20", a:"x = 9"},
+ {d:3,q:"Solve: 5(x + 2) = 3x + 18", a:"x = 4 — 5x + 10 = 3x + 18."},
+ {d:3,q:"Solve: x/4 + 3 = 11", a:"x = 32"},
+ {d:3,q:"Solve for w:  P = 2l + 2w", a:"w = (P − 2l) / 2"},
+ {d:3,q:"MNQ moves $2 per point. Your max loss on a trade is $150. How many points against you until you hit it?", a:"75 points — 150 ÷ 2."},
+ {d:3,q:"Solve: 2(3x − 1) = 4x + 10", a:"x = 6 — 6x − 2 = 4x + 10."},
+ {d:4,q:"Solve: −3x + 5 > 14", a:"x < −3 — dividing by a negative flips the inequality."},
+ {d:4,q:"Write in interval notation: −2 < x ≤ 7", a:"(−2, 7]"},
+ {d:4,q:"Solve and write in interval notation: 2x − 4 ≤ 10", a:"x ≤ 7, i.e. (−∞, 7]"},
+ {d:4,q:"Your account starts at $50,000 with a $2,000 max drawdown. Write the inequality for an allowed balance b.", a:"b ≥ 48,000"},
+ {d:5,q:"Slope of the line through (1, 2) and (5, 10)?", a:"2 — rise 8 over run 4."},
+ {d:5,q:"For y = −3x + 7, give the slope and y-intercept.", a:"slope −3, intercept 7"},
+ {d:5,q:"If f(x) = 2x² − 1, what is f(−3)?", a:"17 — 2(9) − 1."},
+ {d:5,q:"Equation of the line through (0, 4) with slope 1/2?", a:"y = x/2 + 4"},
+ {d:5,q:"Does x = y² define y as a function of x?", a:"No — one x gives two y values (x = 4 → y = ±2)."},
+ {d:5,q:"An equity curve rises $600 over 12 trading days. Average rate of change per day?", a:"$50 per day"},
 ];
 
-/* CSC 101 — CS50P lecture order, with the real CS50P problem sets */
-const CSCW = [
- {lec:"Lecture 0 — Functions, Variables", pset:"CS50P Problem Set 0 (all problems)", b:"MNQ tick-value calculator"},
- {lec:"Lecture 1 — Conditionals", pset:"CS50P Problem Set 1", b:"Rule-compliance checker"},
- {lec:"Lecture 2 — Loops", pset:"CS50P Problem Set 2", b:"Win/loss counter"},
- {lec:"Lecture 3 — Exceptions", pset:"CS50P Problem Set 3", b:"Input-safe trade calculator"},
- {lec:"Lecture 4 — Libraries", pset:"CS50P Problem Set 4", b:"Reusable statistics module"},
- {lec:"Lecture 5 — Unit Tests", pset:"CS50P Problem Set 5", b:"Tests for EV + profit factor"},
- {lec:"Lecture 6 — File I/O", pset:"CS50P Problem Set 6", b:"Read/write trade CSVs"},
- {lec:"Lecture 7 — Regular Expressions", pset:"CS50P Problem Set 7", b:"Validate timestamps + fields"},
- {lec:"Lecture 8 — Object-Oriented Programming", pset:"CS50P Problem Set 8", b:"Trade + StrategyResult classes"},
- {lec:"Final Project", pset:"CS50P Final Project spec", b:"TRADE ANALYZER v1 — full metric suite, explained line by line, unaided"},
-];
-
-/* MUS 101 — Open Music Theory fundamentals order + Alfred keyboard */
-const MUSW = [
- {omt:"OMT — Staff, clefs, note values", kb:"Keyboard geography drill", w:"OMT chapter exercises, written", q:"Note-naming speed test"},
- {omt:"OMT — Meter + rhythm", kb:"Clapping + counting sets", w:"Rhythm-writing exercises", q:"Rhythm dictation"},
- {omt:"OMT — Major scales", kb:"C, G, F major hands separate", w:"Scale-spelling worksheet", q:"Scale spelling test"},
- {omt:"OMT — Intervals", kb:"Play + sing 2nds–5ths", w:"Interval-spelling worksheet", q:"Interval ID, aural"},
- {omt:"OMT — Triads", kb:"Major + minor triads all white keys", w:"Triad-spelling worksheet", q:"Triad quality ID, aural"},
- {omt:"OMT — Scale degrees + tendency tones", kb:"Solfège foundations", w:"Degree-labeling exercises", q:"Solfège sing-back"},
- {omt:"OMT — Basic harmonic function", kb:"I–IV–V progressions", w:"Function-analysis exercises", q:"Chord-function ID"},
- {omt:"OMT — Cadences", kb:"Authentic + half cadences at keyboard", w:"Cadence-writing exercises", q:"Cadence ID, aural"},
- {omt:"OMT — Phrase structure", kb:"Antecedent + consequent playing", w:"Phrase-analysis exercises", q:"Phrase analysis quiz"},
- {omt:"Jury preparation — full review", kb:"Sight reading + aural review", w:"Self-diagnosis: weakest three skills", q:"Mock jury"},
-];
-
-function packetCourse(code, cr, title, desc, prereq, spine, kind, extra){
-  return {code, cr, title, desc, prereq, spine, kind, ...extra};
+/* ================= EXAM OFFICE — every assessment generates its real material on demand ================= */
+function matQuizPrompt(n, cumEnd, sec, topic){
+return "Act as my strict closed-book examiner for OpenStax Algebra and Trigonometry 2e.\n" +
+"Write a 20-question cumulative quiz covering sections 1.1 through " + cumEnd + ", weighted about 60% toward this week (" + sec + ": " + topic + ").\n" +
+"Mix: 12 computation, 5 applied word problems (use futures-trading contexts where natural — ticks, reward-to-risk, drawdown), 3 short explain-why questions.\n" +
+"Show the questions only, numbered. Start a 30-minute clock when I say begin. When I say done, grade strictly out of 100, then show a full answer key with worked solutions, and tell me exactly which sections to repair.";
+}
+function matMidPrompt(){
+return "Act as my strict closed-book examiner for OpenStax Algebra and Trigonometry 2e.\n" +
+"Write a 40-question MIDTERM covering sections 1.1 through 2.4, mixed difficulty: 24 computation, 10 applied word problems (futures-trading contexts welcome), 6 explain-why.\n" +
+"Questions only, numbered. 60-minute clock from when I say begin. When I say done: strict score out of 100, full worked answer key, and a repair list by section.";
+}
+function matFinalPrompt(){
+return "Act as my strict closed-book examiner for MAT 101 (OpenStax Algebra and Trigonometry 2e, sections 1.1 through 4.2).\n" +
+"Write a 50-question FINAL EXAM across the whole course: 28 computation, 14 applied problems (trading contexts welcome), 8 explain-why.\n" +
+"Questions only, numbered. 90-minute clock from when I say begin. When I say done: strict score out of 100, full worked answer key, and a repair list by section.";
+}
+function cscCheckPrompt(build){
+return "I am going to paste my Python code for this week's build: " + build + ".\n" +
+"Act as an oral examiner. First have me explain the code line by line in my own words. Then ask 8 probing questions, one at a time — edge cases, why this structure, what input breaks it, what I would change. No hints while I answer.\n" +
+"Then score me 0–100 with specific reasons and list exactly what to repair.";
+}
+function cscFinalPrompt(){
+return "I am going to walk you through my Trade Analyzer v1 (CS50P final project).\n" +
+"Act as a project examiner: have me explain every function unaided, then stress-test me — malformed CSVs, division-by-zero cases, commission handling, why each metric formula is right.\n" +
+"Ask one question at a time, 10 questions total. Then score 0–100 with reasons and a repair list.";
+}
+function musTestPrompt(topic){
+return "Act as my music theory and ear-training examiner. This week's topic: " + topic + ".\n" +
+"Give me a 15-item test: spelling and identification in text (for example, 'Treble clef, note on the second line — name it' or 'Spell the F major triad'), plus aural items where you tell me exactly what to play at my keyboard and what to identify by ear.\n" +
+"One item at a time. When I say done, grade 0–100 with corrections and what to drill next.";
+}
+function musJuryPrompt(){
+return "Act as a conservatory jury panel for a first-term musicianship student.\n" +
+"Test me across the whole term: note naming, rhythm, major scales, intervals, triads, scale degrees, harmonic function, cadences, phrase structure. Mix written-style items with keyboard tasks you dictate (I will play and report). 20 items, one at a time.\n" +
+"Then score 0–100, name my three weakest skills, and prescribe the repair plan.";
+}
+function defensePrompt(course){
+return "Act as my Oxford-style tutor for " + course + ". Ask me the ten tutorial questions about my submitted work, one at a time, pressing hard where my answers are weak:\n" +
+"1 What did you attempt? 2 Why that method? 3 Where did you become uncertain? 4 What error did you make? 5 What assumption did you use? 6 Could another method work? 7 Explain the result without notes. 8 What changes if one condition changes? 9 What did this teach you? 10 What needs repair next week?\n" +
+"Then score the defense 0–100 with reasons.";
+}
+function juryGeneric(kind){
+return "Act as a strict but fair review panel for my " + kind + ".\n" +
+"I will describe or share the work. Press on intent versus execution, ask one question at a time (8 total), then score 0–100 with specific feedback and the repair list.";
 }
 
+/* ================= COURSE DATA ================= */
+const MATW = [
+ {sec:"§1.1–1.2", end:"1.2", t:"Real numbers and exponents", ps:"the odd exercises at the end of §1.1 and §1.2", ex:"Why do the exponent rules follow from repeated multiplication?"},
+ {sec:"§1.3–1.4", end:"1.4", t:"Radicals and polynomials", ps:"the odd exercises at the end of §1.3 and §1.4", ex:"When does √(a²) equal |a|, and why?"},
+ {sec:"§1.5–1.6", end:"1.6", t:"Factoring and rational expressions", ps:"the odd exercises at the end of §1.5 and §1.6, plus a short error-analysis of your ten worst misses so far", ex:"Explain factoring as un-distributing. Where do errors actually happen?"},
+ {sec:"§2.1–2.2", end:"2.2", t:"The coordinate plane and linear equations", ps:"the odd exercises at the end of §2.1 and §2.2, plus a trading breakeven worksheet", ex:"What makes an equation linear? Give one non-example and show why it fails."},
+ {sec:"§2.3 (skim 2.4)", end:"2.4", t:"Models and applications", ps:"the odd exercises at the end of §2.3, plus rearranging ten financial formulas", ex:"Translate one real trading situation into an equation and defend every term.", mid:true},
+ {sec:"§2.5–2.6", end:"2.6", t:"Quadratics and other equations", ps:"the odd exercises at the end of §2.5 and §2.6", ex:"Why does the quadratic formula work? Sketch the completing-the-square idea."},
+ {sec:"§2.7", end:"2.7", t:"Inequalities and absolute value", ps:"the odd exercises at the end of §2.7, plus drawdown and account-limit problems", ex:"Explain interval notation to a trader using drawdown limits."},
+ {sec:"§3.1–3.2", end:"3.2", t:"Functions, domain and range", ps:"the odd exercises at the end of §3.1 and §3.2", ex:"What is a function? One trading example, one non-function, and why."},
+ {sec:"§3.3 + §4.1–4.2", end:"4.2", t:"Rates of change and linear models", ps:"the odd exercises at the end of §3.3, §4.1 and §4.2, plus modeling your equity curve as a line", ex:"Interpret the slope of your equity curve as a rate of change."},
+ {sec:"Everything", end:"4.2", t:"Review and exams", ps:"your error log, reworked fresh until every item passes", ex:"One page: the five ideas that organize this whole course.", noquiz:true},
+];
+const CSCW = [
+ {lec:"Lecture 0 — Functions, variables", pset:"CS50P Problem Set 0", b:"an MNQ tick-value calculator"},
+ {lec:"Lecture 1 — Conditionals", pset:"CS50P Problem Set 1", b:"a rule-compliance checker"},
+ {lec:"Lecture 2 — Loops", pset:"CS50P Problem Set 2", b:"a win/loss counter"},
+ {lec:"Lecture 3 — Exceptions", pset:"CS50P Problem Set 3", b:"an input-safe trade calculator"},
+ {lec:"Lecture 4 — Libraries", pset:"CS50P Problem Set 4", b:"a reusable statistics module"},
+ {lec:"Lecture 5 — Unit tests", pset:"CS50P Problem Set 5", b:"tests for expected value and profit factor"},
+ {lec:"Lecture 6 — File I/O", pset:"CS50P Problem Set 6", b:"a trade-CSV reader and writer"},
+ {lec:"Lecture 7 — Regular expressions", pset:"CS50P Problem Set 7", b:"a timestamp and field validator"},
+ {lec:"Lecture 8 — Object-oriented programming", pset:"CS50P Problem Set 8", b:"Trade and StrategyResult classes"},
+ {lec:"Final project", pset:"the CS50P final project spec", b:"Trade Analyzer v1 — the full metric suite"},
+];
+const MUSW = [
+ {t:"The staff, clefs and note values", w:"the chapter exercises, written out", kb:"keyboard geography", q:"Note naming"},
+ {t:"Meter and rhythm", w:"rhythm-writing exercises", kb:"clapping and counting sets", q:"Rhythm dictation"},
+ {t:"Major scales", w:"a scale-spelling worksheet", kb:"C, G and F major, hands separate", q:"Scale spelling"},
+ {t:"Intervals", w:"an interval-spelling worksheet", kb:"playing and singing 2nds through 5ths", q:"Interval identification"},
+ {t:"Triads", w:"a triad-spelling worksheet", kb:"major and minor triads on white keys", q:"Triad quality by ear"},
+ {t:"Scale degrees and tendency tones", w:"degree-labeling exercises", kb:"solfège foundations", q:"Solfège sing-back"},
+ {t:"Harmonic function", w:"function-analysis exercises", kb:"I–IV–V progressions", q:"Chord function"},
+ {t:"Cadences", w:"cadence-writing exercises", kb:"authentic and half cadences", q:"Cadence identification"},
+ {t:"Phrase structure", w:"phrase-analysis exercises", kb:"antecedent and consequent playing", q:"Phrase analysis"},
+ {t:"Jury preparation", w:"a self-diagnosis of your three weakest skills", kb:"sight reading and aural review", q:null},
+];
+
+function C(code,cr,title,desc,prereq,spine,kind,extra){ return Object.assign({code,cr,title,desc,prereq,spine,kind},extra||{}); }
+
 const TERMS = [
-{ id:"T1", name:"TERM I — FOUNDATIONS", dates:"AUG 9 – OCT 17", locked:false, pnp:true,
-  note:"Graded PASS / NO PASS — the Caltech + MIT first-year rule: full standards, no grade anxiety. Passing = 80%+ with every essential competency shown.",
+{ id:"T1", name:"Term I — Foundations", dates:"Aug 9 – Oct 17", locked:false, pnp:true,
+  note:"Term I is simply Pass — the MIT and Caltech first-year rule. Full standards, zero grade anxiety.",
   courses:[
-  packetCourse("MAT 101",4,"Foundations of Algebraic Reasoning",
-    "Arithmetic through functions, taught straight through the book in order. Every week: read, problem set, written explanation, cumulative quiz.",
-    "None. Placement exam sets your true starting section.",
-    [["OpenStax — Algebra and Trigonometry 2e",true]], "mat",
-    {placement:"MAT101-PLACEMENT01 — 32 questions, 60 min, closed resource. Diagnostic, not graded: below 80 in any domain triggers a written repair plan before Week 1."}),
-  packetCourse("CSC 101",4,"Python and Computational Thinking I",
-    "Harvard's CS50P, taken in full — its lectures AND its actual problem sets — plus one trading build per week that applies the lecture.",
-    "None. You already code: the placement check lets you compress Weeks 1–3 if you pass out.",
-    [["Harvard CS50P — Introduction to Programming with Python",true]], "csc",
-    {placement:"CSC101-PLACEMENT01 — attempt Problem Set 2 cold, 60 min. Diagnostic: pass ≥80 and Weeks 1–3 become review-speed."}),
-  packetCourse("MUS 101",2,"Musicianship, Keyboard and Ear Training I",
-    "Notation to phrase structure through Open Music Theory, with the Juilliard-style daily keyboard/ear prescription and a jury at the end.",
+  C("MAT 101",4,"Foundations of Algebraic Reasoning",
+    "Arithmetic through functions, straight through the book in order. This course covers chapters 1–4; the same book continues as MAT 112 next term (chapters 5–13). One text, two courses — the Calc I / Calc II pattern.",
+    "None. The placement exam below sets your true starting point.",
+    [["OpenStax — Algebra and Trigonometry 2e",true]], "mat", {placement:true}),
+  C("CSC 101",4,"Python and Computational Thinking I",
+    "Harvard's CS50P in full — its lectures and its actual problem sets — plus one trading build a week that applies each lecture.",
+    "None. Diagnostic: attempt Problem Set 2 cold. Score 80+ and Weeks 1–3 run at review speed.",
+    [["Harvard CS50P",true]], "csc",
+    {diag:{code:"CSC101-PLACEMENT01", label:"Diagnostic — attempt CS50P Problem Set 2 cold (the real one, on their site), 60 minutes. Log what you scored yourself out of 100. Not graded — it just sets your pace.", qkey:"diag:CSC 101"}}),
+  C("MUS 101",2,"Musicianship, Keyboard and Ear Training I",
+    "Notation to phrase structure through Open Music Theory, with a daily keyboard and ear prescription, ending in a jury.",
     "None.",
-    [["Open Music Theory (online text)",true],["Alfred's Basic Adult All-in-One — piano method",false]], "mus",
-    {placement:"MUS101-PLACEMENT01 — note-naming + rhythm-echo diagnostic, 20 min. Not graded.",
-     daily:"Daily prescription: 60 min × 6 days — technique 15 · reading 10 · rhythm 10 · ear/singing 10 · repertoire 15."}),
-  packetCourse("CMP 101",2,"Composition Studio I",
-    "Four finished miniatures and one revision, each through the full studio cycle: Idea → Sketch → Draft → Critique → Revision → Export.",
-    "Corequisite: MUS 101.",
+    [["Open Music Theory",true],["Alfred's Basic Adult All-in-One (piano method)",false]], "mus",
+    {diag:{code:"MUS101-PLACEMENT01", label:"Diagnostic — tap Get exam for a 15-item note-naming and rhythm check. Not graded.", qkey:"diag:MUS 101", prompt: musTestPrompt("placement check: note naming on both clefs, simple rhythm echo, and finding notes at the keyboard")},
+     daily:"Daily, six days a week, 60 minutes: technique 15 · reading 10 · rhythm 10 · ear and singing 10 · repertoire 15."}),
+  C("CMP 101",2,"Composition Studio I",
+    "Four finished miniatures and one revision, each through the full cycle: idea → sketch → draft → critique → revision → export.",
+    "Alongside MUS 101.",
     [["Schoenberg — Fundamentals of Musical Composition",false]], "items",
-    {items:["CMP101-M01 · Miniature No. 1 — 8–16 measures","CMP101-M02 · Miniature No. 2 — melody + accompaniment","CMP101-M03 · Miniature No. 3 — contrasting A/B material","CMP101-M04 · Miniature No. 4 — 60–90 second complete work","CMP101-REV1 · Revision of an earlier miniature after critique","CMP101-EXP1 · Score + audio export for every work"],
-     finlabel:"STUDIO JURY", note:"Graded on completion, structural intent, response to feedback, improvement — never on pretending beginner music is masterwork."}),
-  packetCourse("CRE 101",2,"Creative Enterprise Practicum I",
-    "Your art practice run as the economic engine of the university: standardized offers, tracked outreach, monthly finished work, one owned-product prototype.",
-    "None — you enter as an advanced practitioner.",
+    {items:[["CMP101-M01","Write Miniature No. 1 — 8 to 16 measures"],["CMP101-M02","Write Miniature No. 2 — melody with accompaniment"],["CMP101-M03","Write Miniature No. 3 — contrasting A and B material"],["CMP101-M04","Write Miniature No. 4 — a complete 60–90 second piece"],["CMP101-REV1","Revise one earlier miniature after critique"],["CMP101-EXP1","Export score and audio for every piece"]],
+     finlabel:"Studio jury", finPrompt: juryGeneric("four composition miniatures (Composition Studio I)"),
+     note:"Graded on completion, intent, response to feedback, and improvement — never on pretending beginner music is masterwork."}),
+  C("CRE 101",2,"Creative Enterprise Practicum I",
+    "Your art practice run as the economic engine of the year: standardized offers, tracked outreach, finished work monthly, one owned-product prototype.",
+    "None — you enter as a working professional.",
     [["Lisa Congdon — Art, Inc.",false],["Austin Kleon — Show Your Work!",false]], "items",
-    {items:["CRE101-OF01 · Three standardized art offers published","CRE101-OF02 · One commercial-art offer published","CRE101-TRK1 · Lead + follow-up tracker live","CRE101-OUT1 · 10 personalized contacts × 5 weekdays, weekly","CRE101-PUB1 · One portfolio/sales publication weekly","CRE101-WRK1 · Two finished visual works per month","CRE101-PRD1 · One digital-product prototype","CRE101-EX01 · Objection-analysis memo (written, monthly)","CRE101-LOG1 · Time + revenue record maintained"],
-     finlabel:"PORTFOLIO REVIEW", note:"Revenue is recorded, not solely graded — customer behavior is not fully controllable."}),
-  packetCourse("HPS 101",1,"Human Performance and Self-Governance Lab",
-    "The biological + psychological laboratory that keeps the rest possible. Process course — never a moral judgment.",
+    {items:[["CRE101-OF01","Publish three standardized art offers"],["CRE101-OF02","Publish one commercial-art offer"],["CRE101-TRK1","Get the lead and follow-up tracker live"],["CRE101-OUT1","Ten personalized contacts, five weekdays, every week"],["CRE101-PUB1","One portfolio or sales post every week"],["CRE101-WRK1","Two finished visual works each month"],["CRE101-PRD1","Prototype one digital product"],["CRE101-EX01","Write a monthly objection-analysis memo"],["CRE101-LOG1","Keep the time and revenue record"]],
+     finlabel:"Portfolio review", finPrompt: juryGeneric("commercial art portfolio and sales process (Creative Enterprise I)"),
+     note:"Revenue is recorded, not solely graded — customers are not fully controllable."}),
+  C("HPS 101",1,"Human Performance and Self-Governance Lab",
+    "The biological and psychological lab that keeps everything else possible. A process course — never a moral judgment.",
     "None.",
-    [["Greenberger + Padesky — Mind Over Mood",false],["Rippetoe — Starting Strength",false],["Nosrat — Salt, Fat, Acid, Heat",false]], "items",
-    {items:["HPS101-AUD1 · 14-day food audit complete","HPS101-MEA1 · Six permanent meals established","HPS101-CK01 · Weekly batch-cooking session","HPS101-STR1 · Three strength sessions weekly","HPS101-SLP1 · Sleep log maintained (8:30p–4:00a window)","HPS101-ANG1 · Anger-interruption card written + used","HPS101-FEA1 · One controlled fear exposure weekly","HPS101-LED1 · Shadow Ledger × 5 days weekly (written)","HPS101-MED1 · Medical + dental open-loops inventory"],
-     finlabel:"QUARTER REVIEW", note:"You are never graded for feeling angry, frightened, or discouraged."}),
-  packetCourse("AIM 101",1,"AI Methods and Research Tooling",
-    "Prompting, verification, and AI-as-Socratic-examiner — the skill that powers every other course's quiz protocol.",
+    [["Mind Over Mood — Greenberger + Padesky",false],["Starting Strength — Rippetoe",false],["Salt, Fat, Acid, Heat — Nosrat",false]], "items",
+    {items:[["HPS101-AUD1","Finish the 14-day food audit"],["HPS101-MEA1","Establish six permanent meals"],["HPS101-CK01","Batch-cook once a week"],["HPS101-STR1","Three strength sessions a week"],["HPS101-SLP1","Keep the sleep log — 8:30p to 4:00a window"],["HPS101-ANG1","Write and use the anger-interruption card"],["HPS101-FEA1","One controlled fear exposure a week"],["HPS101-LED1","Shadow Ledger, five days a week"],["HPS101-MED1","Inventory the medical and dental open loops"]],
+     finlabel:"Quarter review", finPrompt: juryGeneric("human-performance quarter: sleep, food, strength, and regulation records"),
+     note:"You are never graded for feeling angry, frightened, or discouraged."}),
+  C("AIM 101",1,"AI Methods and Research Tooling",
+    "Prompting, verification, and AI-as-examiner — the skill that powers every Get exam button in this site.",
     "None.",
-    [["Anthropic + OpenAI official prompt documentation",true]], "items",
-    {items:["AIM101-LIB1 · Personal prompt library started","AIM101-EX01 · Positive/negative example prompts written","AIM101-TPL1 · Structured-output templates saved","AIM101-SOC1 · Socratic-examiner workflow in use","AIM101-VER1 · Verification protocol for AI claims (written)","AIM101-POL1 · Personal AI-use policy signed — the AI Rule"],
-     finlabel:"POLICY DEFENSE", note:"AI may explain, quiz, and review after your attempt. AI may not do work you cannot explain."}),
-  packetCourse("RDG 101",1,"Reading Protocol",
-    "Adler's inspectional/analytical method + Anki as the retention layer under every course. A book a week, divided by structure.",
+    [["Anthropic + OpenAI official prompt docs",true]], "items",
+    {items:[["AIM101-LIB1","Start your personal prompt library"],["AIM101-EX01","Write positive and negative example prompts"],["AIM101-TPL1","Save structured-output templates"],["AIM101-SOC1","Use the Socratic-examiner workflow once"],["AIM101-VER1","Write your verification protocol for AI claims"],["AIM101-POL1","Sign your personal AI-use policy — the AI Rule"]],
+     finlabel:"Policy defense", finPrompt: defensePrompt("AIM 101 — my AI-use policy and prompt library"),
+     note:"AI may explain, examine, and review after your attempt. It may not do work you cannot explain."}),
+  C("RDG 101",1,"Reading Protocol",
+    "Adler's inspectional and analytical method, with Anki as the retention layer under every course. A book a week, divided by structure.",
     "None.",
-    [["Adler + Van Doren — How to Read a Book",false],["Anki — daily retention layer",true]], "items",
-    {items:["RDG101-ANK1 · Anki installed + first 20 cards","RDG101-ANK2 · Daily 20-minute review streak running","RDG101-INS1 · Inspectional-reading pass practiced","RDG101-LOG1 · Book-per-week log started","RDG101-BRF1 · One-page written brief per book finished","RDG101-DIV1 · Books divided by structure, not even time blocks"],
-     finlabel:"METHOD DEFENSE", note:"Anki is infrastructure: every course feeds it. Twenty minutes daily, first thing."}),
-  packetCourse("QTR 090",0,"Trading Systems Maintenance Lab",
-    "Read-only custody of the live systems while the foundations are built. Not a doorway into bot reconstruction.",
+    [["How to Read a Book — Adler + Van Doren",false],["Anki",true]], "items",
+    {items:[["RDG101-ANK1","Install Anki and make your first 20 cards"],["RDG101-ANK2","Run the daily 20-minute review streak"],["RDG101-INS1","Practice one inspectional-reading pass"],["RDG101-LOG1","Start the book-per-week log"],["RDG101-BRF1","Write a one-page brief for each finished book"],["RDG101-DIV1","Divide each book by structure, not even time blocks"]],
+     finlabel:"Method defense", finPrompt: defensePrompt("RDG 101 — my reading and retention method"),
+     note:"Anki is infrastructure. Twenty minutes daily, first thing."}),
+  C("QTR 090",0,"Trading Systems Maintenance Lab",
+    "Read-only custody of the live systems while the foundations get built. Not a doorway into bot reconstruction.",
     "Standing systems only.",
-    [["Your locked risk protocol — 3 accounts, identical settings, recorded",false]], "lab",
-    {items:["QTR090-LCK1 · Three accounts configured with identical locked risk settings","QTR090-REC1 · Settings recorded in writing","QTR090-REV1 · Weekly read-only log review × 10","QTR090-PRT1 · Zero unauthorized edits to protected bot files","QTR090-C16 · NO daily profit target — Constitution 16"]}),
-  packetCourse("STB 090",0,"Stabilization Lab",
-    "The open-loops that make everything else physically possible. Outranks every academic course until closed — Constitution 17.",
-    "None. Front-loaded into Matriculation.",
-    [["Open-loops ledger — highest priority in the institution",false]], "lab",
-    {items:["STB090-LED1 · Open-loops ledger written","STB090-GA01 · General Assistance initiated","STB090-BC01 · Birth certificate requested (Merced)","STB090-SS01 · Social Security documentation requested","STB090-DMV1 · DMV status checked","STB090-JOB1 · Job-search sprints running (Tue/Thu blocks)","STB090-MED1 · Medical + dental appointments queued"]}),
+    [["Your locked risk protocol",false]], "lab",
+    {items:[["QTR090-LCK1","Three accounts on identical locked risk settings"],["QTR090-REC1","Settings recorded in writing"],["QTR090-REV1","Weekly read-only log review, ten weeks"],["QTR090-PRT1","Zero unauthorized edits to protected bot files"],["QTR090-C16","No daily profit target — Constitution 16"]]}),
+  C("STB 090",0,"Stabilization Lab",
+    "The open loops that make everything else physically possible. Outranks every academic course until closed — Constitution 17.",
+    "None. Front-loaded.",
+    [["Your open-loops ledger",false]], "lab",
+    {items:[["STB090-LED1","Write the open-loops ledger"],["STB090-GA01","Initiate General Assistance"],["STB090-BC01","Request the birth certificate (Merced)"],["STB090-SS01","Request Social Security documentation"],["STB090-DMV1","Check DMV status"],["STB090-JOB1","Run job-search sprints in the Tue/Thu blocks"],["STB090-MED1","Queue medical and dental appointments"]]}),
 ]},
-{ id:"T2", name:"TERM II — METHODS", dates:"OCT 25 – JAN 2", locked:true,
-  note:"Locked for logging until Term I clears its exams — but the full catalog is readable now. Letter grades begin this term.",
+{ id:"T2", name:"Term II — Methods", dates:"Oct 25 – Jan 2", locked:true,
+  note:"Locked for logging until Term I clears — but everything is readable now. Letter grades begin here.",
   courses:[
-  packetCourse("MAT 112",4,"Functions, Precalculus and Mathematical Modeling","Exponentials, logarithms, trigonometry, systems — the later chapters of the same book, in order.","MAT 101 pass ≥80.",[["OpenStax — Algebra and Trigonometry 2e, chapters 5–13",true]],"locked",{}),
-  packetCourse("DSC 110",4,"Computational and Inferential Thinking","Berkeley's Data 8 in full — its interactive textbook, labs, and projects, run on your own trade data. Berkeley's real sequence puts this before probability theory.","CSC 101.",[["Berkeley Data 8 — inferentialthinking.com",true]],"locked",{}),
-  packetCourse("MUS 112",2,"Harmony, Ear Training and Keyboard II","Diatonic harmony and voice leading through a standard conservatory text.","MUS 101 jury pass.",[["Kostka + Payne — Tonal Harmony",false]],"locked",{}),
-  packetCourse("CMP 112",2,"Composition Studio II","A 2–5 minute piano or chamber work through the full studio cycle.","CMP 101.",[["Schoenberg — Fundamentals of Musical Composition, continued",false]],"locked",{}),
-  packetCourse("QTR 120",2,"Quantitative Research Methods I — THE CARVER SEQUENCE BEGINS","Rob Carver's Starter System: your first fully specified, rules-based system, plus formal preregistration of one trading hypothesis.","MAT 101 + CSC 101. The math under Carver is built first — that is why he starts here, not Week 1.",[["Rob Carver — Leveraged Trading",false]],"locked",{}),
-  packetCourse("CRE 112",2,"Digital Products and Brand","Weight shifts from client work to owned assets: first product shipped, brand foundations laid.","CRE 101.",[["Austin Kleon — Show Your Work!",false]],"locked",{}),
-  packetCourse("HPS 112",1,"Cooking, Training and Emotional Regulation II","Stable batch-cooking + training routine; CBT tools deepened.","HPS 101.",[["Burns — Feeling Good",false],["López-Alt — The Food Lab",false]],"locked",{}),
+  C("MAT 112",4,"Functions, Precalculus and Modeling","The same OpenStax book, chapters 5–13: polynomials, exponentials, logs, systems, and the trigonometry chapters. MAT 101 finishes the book's first half; this finishes it.","MAT 101.",[["OpenStax — Algebra and Trigonometry 2e, ch. 5–13",true]],"locked"),
+  C("DSC 110",4,"Computational and Inferential Thinking","Berkeley's Data 8 in full — textbook, labs, projects — run on your own trade data. Berkeley's real sequence puts this before probability theory.","CSC 101.",[["Berkeley Data 8 — inferentialthinking.com",true]],"locked"),
+  C("MUS 112",2,"Harmony, Ear Training and Keyboard II","Diatonic harmony and voice leading through a standard conservatory text.","MUS 101 jury.",[["Kostka + Payne — Tonal Harmony",false]],"locked"),
+  C("CMP 112",2,"Composition Studio II","A two-to-five minute piano or chamber work through the full studio cycle.","CMP 101.",[["Schoenberg, continued",false]],"locked"),
+  C("QTR 120",2,"Quantitative Research Methods I — Carver begins","Rob Carver's Starter System: your first fully specified rules-based system, plus formal preregistration of one trading hypothesis. Carver starts here, not Week 1, because the math under him is built in Term I.","MAT 101 + CSC 101.",[["Rob Carver — Leveraged Trading",false]],"locked"),
+  C("CRE 112",2,"Digital Products and Brand","Weight shifts from client work to owned assets: first product shipped, brand foundations laid.","CRE 101.",[["Kleon — Show Your Work!",false]],"locked"),
+  C("HPS 112",1,"Cooking, Training and Regulation II","Stable batch-cooking and training routine; CBT tools deepened.","HPS 101.",[["Burns — Feeling Good",false],["López-Alt — The Food Lab",false]],"locked"),
 ]},
-{ id:"T3", name:"TERM III — RESEARCH AND CRAFT", dates:"JAN 17 – MAR 27", locked:true,
+{ id:"T3", name:"Term III — Research and Craft", dates:"Jan 17 – Mar 27", locked:true,
   courses:[
-  packetCourse("STA 210",4,"Probability and Statistical Inference","Harvard's Stat 110 lectures with the Blitzstein/Hwang text — the probability spine of the whole quant track.","MAT 112.",[["Blitzstein + Hwang — Introduction to Probability",true],["Harvard Stat 110 lecture series",true]],"locked",{}),
-  packetCourse("CSC 210",3,"Software Engineering for Research Systems","Version control, testing, shell, reproducibility — MIT's Missing Semester applied to your research code.","CSC 101.",[["MIT — The Missing Semester of Your CS Education",true]],"locked",{}),
-  packetCourse("MUS 210",2,"Counterpoint, Form and Advanced Musicianship","Species counterpoint through Fux — the same book Beethoven studied from.","MUS 112.",[["Fux — The Study of Counterpoint (Gradus ad Parnassum)",false],["Kennan — Counterpoint",false]],"locked",{}),
-  packetCourse("ORC 210",2,"Instrumentation and Orchestration I","Adler with its workbook and recordings; three orchestrated miniatures.","MUS 112 + CMP 112.",[["Adler — The Study of Orchestration",false],["Rimsky-Korsakov — Principles of Orchestration",true]],"locked",{}),
-  packetCourse("QTR 210",3,"Strategy Validation Laboratory — CARVER II + ARONSON","Take one of your OWN discretionary edges and statistically test whether it is real or curve-fit noise. Frozen strategy fingerprint, dev/validation/holdout separation, midyear research report.","QTR 120 + DSC 110.",[["David Aronson — Evidence-Based Technical Analysis",false],["Rob Carver — Systematic Trading",false],["pysystemtrade — Carver's own engine",true]],"locked",{}),
-  packetCourse("STA 215",2,"Statistical Learning","ISLP (the Python edition): resampling, cross-validation, regularization on real market data.","DSC 110.",[["James, Witten, Hastie, Tibshirani — An Introduction to Statistical Learning, Python ed.",true]],"locked",{}),
-  packetCourse("COM 210",1,"Public Scholarship Seminar","Weekly public artifact — teaching in public, not motivational posting.","None.",[["Your weekly public artifact",false]],"locked",{}),
-  packetCourse("CSC 250",2,"ELECTIVE — Trading Interface Engineering","The black box: arcade-button control surface + multi-chart heads-up layout. Risk engineering expressed as industrial design. Simulated account only until validated.","CSC 101.",[["Arduino/QMK firmware documentation",true],["TradingView charting documentation",true]],"locked",{}),
+  C("STA 210",4,"Probability and Statistical Inference","Harvard's Stat 110 lectures with the Blitzstein–Hwang text — the probability spine of the quant track.","MAT 112.",[["Blitzstein + Hwang — Introduction to Probability",true],["Harvard Stat 110 lectures",true]],"locked"),
+  C("CSC 210",3,"Software Engineering for Research","Version control, testing, shell, reproducibility — MIT's Missing Semester applied to your research code.","CSC 101.",[["MIT — The Missing Semester",true]],"locked"),
+  C("MUS 210",2,"Counterpoint and Form","Species counterpoint through Fux — the book Beethoven studied from.","MUS 112.",[["Fux — The Study of Counterpoint",false],["Kennan — Counterpoint",false]],"locked"),
+  C("ORC 210",2,"Orchestration I","Adler with its workbook and recordings; three orchestrated miniatures.","MUS 112 + CMP 112.",[["Adler — The Study of Orchestration",false],["Rimsky-Korsakov — Principles of Orchestration",true]],"locked"),
+  C("QTR 210",3,"Strategy Validation Lab — Carver II + Aronson","Take one of your own discretionary edges and statistically test whether it is real or curve-fit noise. Frozen fingerprint, dev/validation/holdout separation, midyear research report.","QTR 120 + DSC 110.",[["Aronson — Evidence-Based Technical Analysis",false],["Carver — Systematic Trading",false],["pysystemtrade — Carver's own engine",true]],"locked"),
+  C("STA 215",2,"Statistical Learning","ISLP, the Python edition: resampling, cross-validation, regularization on real market data.","DSC 110.",[["ISLP — Introduction to Statistical Learning",true]],"locked"),
+  C("COM 210",1,"Public Scholarship Seminar","A weekly public artifact — teaching in public, not motivational posting.","None.",[["Your weekly public artifact",false]],"locked"),
+  C("CSC 250",2,"Elective — Trading Interface Engineering","The black box: an arcade-button control surface and multi-chart heads-up layout. Risk engineering as industrial design. Simulated account only until validated.","CSC 101.",[["Arduino/QMK firmware docs",true],["TradingView charting docs",true]],"locked"),
 ]},
-{ id:"T4", name:"TERM IV — ADVANCED FOUNDATIONS", dates:"APR 4 – JUN 12", locked:true,
-  note:"CALCULUS GATE: CAL 301 + PHY 301 open only on ≥80% mastery of algebra, functions, exp/log, trig, graphs. Gate not passed → PHY becomes Precalculus Repair; physics moves to Year 2. Curriculum integrity, not failure.",
+{ id:"T4", name:"Term IV — Advanced Foundations", dates:"Apr 4 – Jun 12", locked:true,
+  note:"Calculus gate: CAL 301 and PHY 301 open only on 80%+ mastery of algebra, functions, exp/log, trig and graphs. Gate not passed → physics moves to Year 2. Integrity, not failure.",
   courses:[
-  packetCourse("CAL 301",4,"Single-Variable Calculus","MIT's 18.01SC — lectures, problem sets, exams, ~150-hour design.","MAT 112 + gate ≥80.",[["MIT OCW 18.01SC",true],["OpenStax — Calculus Vol. 1",true]],"locked",{}),
-  packetCourse("LNA 301",3,"Linear Algebra I","Strang's 18.06 — vectors through eigenvalues and least squares, straight into strategy work.","MAT 112.",[["MIT OCW 18.06 (Strang)",true],["Strang — Introduction to Linear Algebra",false]],"locked",{}),
-  packetCourse("PHY 301",3,"Classical Mechanics I","MIT 8.01 — force, energy, momentum, rotation, conservation.","CAL 301 concurrent + gate.",[["MIT OCW 8.01",true],["Kleppner + Kolenkow — An Introduction to Mechanics (stretch)",false]],"locked",{}),
-  packetCourse("CMP 310",3,"Large-Form Composition","Structural plan + first complete draft of the major work.","MUS 210 + ORC 210.",[["Schoenberg + score study",false]],"locked",{}),
-  packetCourse("QTR 310",2,"Trading Systems and Risk Engineering — CARVER III","Diversified futures strategies + rigorous anti-overfitting validation. Monte Carlo, drawdown, risk-of-ruin, deployment criteria — the evidence-based deploy/revise/reject decision.","QTR 210.",[["Rob Carver — Advanced Futures Trading Strategies",false],["López de Prado — Advances in Financial Machine Learning",false]],"locked",{}),
-  packetCourse("FIN 310",2,"Derivatives and Arbitrage Theory","Hull as the entry to derivatives pricing; the road that leads to Björk and Shreve in Year 2.","STA 210.",[["Hull — Options, Futures, and Other Derivatives",false]],"locked",{}),
+  C("CAL 301",4,"Single-Variable Calculus","MIT's 18.01SC — lectures, problem sets, exams, a ~150-hour design.","MAT 112 + the gate.",[["MIT OCW 18.01SC",true],["OpenStax — Calculus Vol. 1",true]],"locked"),
+  C("LNA 301",3,"Linear Algebra I","Strang's 18.06 — vectors through eigenvalues and least squares, straight into strategy work.","MAT 112.",[["MIT OCW 18.06 + Strang",false]],"locked"),
+  C("PHY 301",3,"Classical Mechanics I","MIT's 8.01 — force, energy, momentum, rotation, conservation.","CAL 301 concurrent.",[["MIT OCW 8.01",true],["Kleppner + Kolenkow (stretch)",false]],"locked"),
+  C("CMP 310",3,"Large-Form Composition","Structural plan and first complete draft of the major work.","MUS 210 + ORC 210.",[["Schoenberg + score study",false]],"locked"),
+  C("QTR 310",2,"Trading Systems and Risk — Carver III","Diversified futures strategies with rigorous anti-overfitting validation: Monte Carlo, drawdown, risk-of-ruin, and the evidence-based deploy / revise / reject decision.","QTR 210.",[["Carver — Advanced Futures Trading Strategies",false],["López de Prado — Advances in Financial ML",false]],"locked"),
+  C("FIN 310",2,"Derivatives and Arbitrage Theory","Hull as the entry to derivatives pricing — the road to Björk and Shreve in Year 2.","STA 210.",[["Hull — Options, Futures, and Other Derivatives",false]],"locked"),
 ]},
-{ id:"T5", name:"CAPSTONE RESIDENCY", dates:"JUN 13 – JUL 17", locked:true,
+{ id:"T5", name:"Capstone Residency", dates:"Jun 13 – Jul 17", locked:true,
   note:"No new introductory courses. Five weeks to finish, revise, test, present, defend.",
   courses:[
-  packetCourse("QTR 499",5,"Quantitative Research Thesis","Reproducible strategy package: data provenance, exact spec, trade-level results, dev/val/holdout/forward separation, costs, MAE/MFE, Monte Carlo, reconciliation with real executions — written paper + oral defense.","All QTR.",[["Your research, your paper, your defense",false]],"locked",{}),
-  packetCourse("MUS 499",5,"Composition and Orchestral Production","Minimum: 12–20 min multi-movement work, full score, mockup, program notes. Honors: Symphony No. 1 with reading or recorded premiere.","CMP 310.",[["The score",false]],"locked",{}),
-  packetCourse("ART 499",3,"Visual Intellectual Property Exhibition","Coherent collection, owned product, documented sales process, final exhibition or digital release.","CRE 112.",[["The collection",false]],"locked",{}),
-  packetCourse("OPS 499",2,"Defense of the Integrated Operator","Sleep, food, strength, regulation systems documented; written personal constitution; final defense.","HPS + STB.",[["The personal constitution",false]],"locked",{}),
+  C("QTR 499",5,"Quantitative Research Thesis","The reproducible strategy package, written paper, and oral defense.","All QTR.",[["Your research",false]],"locked"),
+  C("MUS 499",5,"Composition and Orchestral Production","Minimum: a 12–20 minute multi-movement work with score, mockup, program notes. Honors: Symphony No. 1.","CMP 310.",[["The score",false]],"locked"),
+  C("ART 499",3,"Visual IP Exhibition","A coherent collection, an owned product, a documented sales process, a final release.","CRE 112.",[["The collection",false]],"locked"),
+  C("OPS 499",2,"Defense of the Integrated Operator","Sleep, food, strength and regulation systems documented; the written personal constitution; the final defense.","HPS + STB.",[["Your constitution",false]],"locked"),
 ]},
 ];
 
 const LIBRARY = [
- {t:"TERM I", items:[
-  ["OpenStax — Algebra and Trigonometry 2e (MAT 101)",true],["Harvard CS50P (CSC 101)",true],
-  ["Open Music Theory (MUS 101)",true],["Alfred's Basic Adult All-in-One piano method (MUS 101)",false],
-  ["Schoenberg — Fundamentals of Musical Composition (CMP 101)",false],["Congdon — Art, Inc. (CRE 101)",false],
-  ["Kleon — Show Your Work! (CRE 101)",false],["Greenberger + Padesky — Mind Over Mood (HPS 101)",false],
-  ["Rippetoe — Starting Strength (HPS 101)",false],["Nosrat — Salt, Fat, Acid, Heat (HPS 101)",false],
-  ["Adler + Van Doren — How to Read a Book (RDG 101)",false],["Anki (RDG 101)",true],
-  ["Marcus Aurelius — Meditations, Hays tr. (evening reading)",true],["Anthropic + OpenAI prompt docs (AIM 101)",true]]},
- {t:"TERM II", items:[
-  ["Berkeley Data 8 — Computational and Inferential Thinking (DSC 110)",true],
-  ["Kostka + Payne — Tonal Harmony (MUS 112)",false],
-  ["ROB CARVER — LEVERAGED TRADING (QTR 120) ◂ Carver I",false],
-  ["Burns — Feeling Good (HPS 112)",false],["López-Alt — The Food Lab (HPS 112)",false]]},
- {t:"TERM III", items:[
-  ["Blitzstein + Hwang — Introduction to Probability (STA 210)",true],["Harvard Stat 110 lectures (STA 210)",true],
-  ["MIT — The Missing Semester (CSC 210)",true],
-  ["Fux — The Study of Counterpoint (MUS 210)",false],["Kennan — Counterpoint (MUS 210)",false],
-  ["Adler — The Study of Orchestration (ORC 210)",false],["Rimsky-Korsakov — Principles of Orchestration (ORC 210)",true],
-  ["ROB CARVER — SYSTEMATIC TRADING (QTR 210) ◂ Carver II",false],
-  ["Aronson — Evidence-Based Technical Analysis (QTR 210)",false],["pysystemtrade — Carver's open-source engine (QTR 210)",true],
-  ["ISLP — Introduction to Statistical Learning, Python ed. (STA 215)",true]]},
- {t:"TERM IV", items:[
-  ["MIT OCW 18.01SC — Calculus (CAL 301)",true],["OpenStax — Calculus Vol. 1 (CAL 301)",true],
-  ["MIT OCW 18.06 + Strang — Introduction to Linear Algebra (LNA 301)",false],
-  ["MIT OCW 8.01 (PHY 301)",true],["Kleppner + Kolenkow — An Introduction to Mechanics, stretch (PHY 301)",false],
-  ["ROB CARVER — ADVANCED FUTURES TRADING STRATEGIES (QTR 310) ◂ Carver III",false],
-  ["López de Prado — Advances in Financial Machine Learning (QTR 310)",false],
-  ["Hull — Options, Futures, and Other Derivatives (FIN 310)",false]]},
- {t:"YEAR 2 SHELF — named, not bought", items:[
-  ["Björk — Arbitrage Theory in Continuous Time",false],["Shreve — Stochastic Calculus for Finance I + II",false],
-  ["Multivariable calculus + real analysis (MIT OCW)",true],["The full symphony premiere",false]]},
+ {t:"Term I", items:[["OpenStax — Algebra and Trigonometry 2e (MAT 101 + 112)",true],["Harvard CS50P (CSC 101)",true],["Open Music Theory (MUS 101)",true],["Alfred's Basic Adult All-in-One piano method (MUS 101)",false],["Schoenberg — Fundamentals of Musical Composition (CMP 101)",false],["Congdon — Art, Inc. (CRE 101)",false],["Kleon — Show Your Work! (CRE 101)",false],["Greenberger + Padesky — Mind Over Mood (HPS 101)",false],["Rippetoe — Starting Strength (HPS 101)",false],["Nosrat — Salt, Fat, Acid, Heat (HPS 101)",false],["Adler + Van Doren — How to Read a Book (RDG 101)",false],["Anki (RDG 101)",true],["Marcus Aurelius — Meditations, Hays translation (evening reading)",true],["Anthropic + OpenAI prompt docs (AIM 101)",true]]},
+ {t:"Term II", items:[["Berkeley Data 8 — Computational and Inferential Thinking (DSC 110)",true],["Kostka + Payne — Tonal Harmony (MUS 112)",false],["Rob Carver — Leveraged Trading (QTR 120) ◂ Carver I",false],["Burns — Feeling Good (HPS 112)",false],["López-Alt — The Food Lab (HPS 112)",false]]},
+ {t:"Term III", items:[["Blitzstein + Hwang — Introduction to Probability (STA 210)",true],["Harvard Stat 110 lectures (STA 210)",true],["MIT — The Missing Semester (CSC 210)",true],["Fux — The Study of Counterpoint (MUS 210)",false],["Kennan — Counterpoint (MUS 210)",false],["Adler — The Study of Orchestration (ORC 210)",false],["Rimsky-Korsakov — Principles of Orchestration (ORC 210)",true],["Rob Carver — Systematic Trading (QTR 210) ◂ Carver II",false],["Aronson — Evidence-Based Technical Analysis (QTR 210)",false],["pysystemtrade — Carver's open-source engine (QTR 210)",true],["ISLP — Introduction to Statistical Learning, Python edition (STA 215)",true]]},
+ {t:"Term IV", items:[["MIT OCW 18.01SC + OpenStax Calculus Vol. 1 (CAL 301)",true],["MIT OCW 18.06 + Strang — Introduction to Linear Algebra (LNA 301)",false],["MIT OCW 8.01 (PHY 301)",true],["Kleppner + Kolenkow — An Introduction to Mechanics, stretch (PHY 301)",false],["Rob Carver — Advanced Futures Trading Strategies (QTR 310) ◂ Carver III",false],["López de Prado — Advances in Financial Machine Learning (QTR 310)",false],["Hull — Options, Futures, and Other Derivatives (FIN 310)",false]]},
+ {t:"Year 2 shelf — named, not bought", items:[["Björk — Arbitrage Theory in Continuous Time",false],["Shreve — Stochastic Calculus for Finance I + II",false],["Multivariable calculus + real analysis (MIT OCW)",true],["The full symphony premiere",false]]},
 ];
 
 const RANKS = [[0,"MATRICULANT"],[300,"SCHOLAR"],[800,"PRACTITIONER"],[1600,"RESEARCHER"],[2600,"OPERATOR"]];
 const CONSTITUTION = ["No academic work after shutdown.","No advancing without prerequisite mastery.","No buying resources more than one term early.","No new strategy family during an active research term.","No AI-generated work that you cannot explain.","No untested code touching the live bot.","No treating trading profits as a course grade.","No treating emotions as moral failure.","No sacrificing meals or sleep to complete late work.","No redesigning the curriculum during emotional activation.","Every week ends with a finished artifact.","Every term ends with a defense.","Every failed method creates a recorded correction.","The curriculum may change only through scheduled academic review.","The institution exists to produce capability — not the appearance of being busy.","No daily profit target.","The Stabilization Lab outranks every academic course until its open loops are closed."];
+const HONOR = ["Attempt every problem set in full before opening any answer key. First-attempt target: 80%.","Every miss goes to Repairs, gets reworked fresh, and is retested before you advance.","Quizzes and exams are closed-book, timed, and cumulative — the MIT rhythm.","Placement exams are diagnostic, never punitive. They set your true starting point.","If you cannot explain submitted work out loud, unaided, you did not do it yet.","The AI Rule: AI may explain, examine, and review after your attempt. It may not produce work you then sign."];
 const TUTORIAL = ["What did you attempt?","Why did you choose that method?","Where did you become uncertain?","What error did you make?","What assumption did you use?","Could another method work?","Can you explain the result without notes?","What would change if one condition changed?","What did the assignment teach you?","What requires repair next week?"];
-const HONOR = ["Every problem set is attempted IN FULL before any answer key is opened. First-attempt target: 80%.","Every miss enters the Error Log (ERR) and is reworked fresh before advancement — repair, then retest.","All quizzes and exams are closed-book and timed. Quizzes are cumulative — the MIT/Harvard pset-to-exam rhythm.","Placement exams are diagnostic, never punitive: they set your true starting section.","You must be able to explain any submitted work orally, unaided. If you cannot explain it, you did not do it.","The AI Rule: AI may explain, examine, and review after your attempt. It may not produce work you then sign."];
 
-/* ===== STATE ===== */
-let S = store.get("roi2_state", {checks:{}, scores:{}, xp:0, log:[], lastDay:null, streak:0});
-function save(){ store.set("roi2_state", S); }
+/* ================= STATE ================= */
+let S = store.get("roi3_state", {checks:{}, scores:{}, xp:0, log:[], lastDay:null, streak:0, plc:{revealed:false, right:{}, logged:false}});
+function save(){ store.set("roi3_state", S); }
 function today(){ return new Date().toISOString().slice(0,10); }
-function touchStreak(){
-  const t = today(); if(S.lastDay===t) return;
-  const y = new Date(Date.now()-864e5).toISOString().slice(0,10);
-  S.streak = (S.lastDay===y)? S.streak+1 : 1; S.lastDay = t;
-}
-function logEv(msg, cls){ const t=new Date().toTimeString().slice(0,8); S.log.unshift({t,msg,cls}); if(S.log.length>90) S.log.length=90; }
-function flash(msg){ const f=document.getElementById("flash"); f.textContent=msg; f.style.display="block"; clearTimeout(f._t); f._t=setTimeout(()=>f.style.display="none",1800); }
+function touchStreak(){ const t=today(); if(S.lastDay===t) return; const y=new Date(Date.now()-864e5).toISOString().slice(0,10); S.streak=(S.lastDay===y)?S.streak+1:1; S.lastDay=t; }
+function logEv(msg,cls){ const t=new Date().toTimeString().slice(0,8); S.log.unshift({t,msg,cls}); if(S.log.length>90) S.log.length=90; }
+function flash(msg){ const f=document.getElementById("flash"); f.textContent=msg; f.style.display="block"; clearTimeout(f._t); f._t=setTimeout(()=>f.style.display="none",1900); }
+function award(xp){ const before=rank(); S.xp+=xp; if(rank()!==before){ logEv("RANK UP ▸ "+rank(),"hot"); setTimeout(()=>flash("RANK UP ▸ "+rank()),400);} }
+function rank(){ let r=RANKS[0][1]; for(const [x,t] of RANKS) if(S.xp>=x) r=t; return r; }
 
-/* ===== ROW GENERATION — the packet structure, per course ===== */
-function courseRows(c){
-  const rows = []; const CO = c.code.replace(/\s/g,"");
-  const W = n => CO+"-W"+String(n).padStart(2,"0");
-  if(c.placement) rows.push({type:"diag", code:CO+"-PLACEMENT01", label:c.placement, qkey:"diag:"+c.code});
+/* ================= TASK GENERATION ================= */
+let PROMPTS = [];
+function P(text){ PROMPTS.push(text); return PROMPTS.length-1; }
+
+function courseWeeks(c){
+  const CO=c.code.replace(/\s/g,""); const W=n=>CO+"-W"+String(n).padStart(2,"0");
+  const weeks=[];
   if(c.kind==="mat"){
-    MATW.forEach((w,i)=>{
-      const n=i+1;
-      rows.push({type:"wh", label:"WEEK "+n+" — "+w.sec+" · "+w.t});
-      rows.push({type:"chk", code:W(n)+"-R01", label:"READ · OpenStax "+w.sec+" — reading notes into Anki"});
-      rows.push({type:"chk", code:W(n)+"-PS01", label:"PROBLEM SET · "+w.ps});
-      rows.push({type:"chk", code:W(n)+"-EX01", label:"WRITTEN EXPLANATION · "+w.ex});
-      if(w.q) rows.push({type:"quiz", code:W(n)+(w.mid?"-MID":"-Q01"), label:(w.mid?"MIDTERM · ":"QUIZ · ")+w.q, qkey:c.code+"#q"+n});
-    });
+    MATW.forEach((w,i)=>{ const n=i+1; const tasks=[
+      {type:"chk", code:W(n)+"-R01", tx:"Read "+w.sec+" and drop the key ideas into Anki."},
+      {type:"chk", code:W(n)+"-PS01", tx:"Do "+w.ps+". Full attempt before checking any answers — they are in your book."},
+      {type:"chk", code:W(n)+"-EX01", tx:"Write 300–500 words: "+w.ex},
+    ];
+    if(!w.noquiz) tasks.push({type:"quiz", code:W(n)+(w.mid?"-MID":"-Q01"), tx:(w.mid?"Midterm — 40 questions, 60 minutes, everything so far.":"Quiz — 20 questions, 30 minutes, everything so far."), qkey:c.code+"#q"+n, p:P(w.mid? matMidPrompt() : matQuizPrompt(n, w.end, w.sec, w.t))});
+    weeks.push({title:"Week "+n+" · "+w.t, tasks});});
   } else if(c.kind==="csc"){
-    CSCW.forEach((w,i)=>{
-      const n=i+1;
-      rows.push({type:"wh", label:"WEEK "+n+" — "+w.lec});
-      rows.push({type:"chk", code:W(n)+"-R01", label:"WATCH + NOTES · "+w.lec+" (shorts + notes into Anki)"});
-      rows.push({type:"chk", code:W(n)+"-PS01", label:"PROBLEM SET · "+w.pset+" — full attempt before check50/AI review"});
-      rows.push({type:"chk", code:W(n)+"-B01", label:"BUILD · "+w.b});
-      rows.push({type:"chk", code:W(n)+"-EX01", label:"CODE JOURNAL · what broke, why, and the fix — 150 words"});
-      rows.push({type:"quiz", code:W(n)+"-Q01", label:"CONCEPT CHECK · explain this week's build line-by-line, unaided (AI-examined per AIM 101)", qkey:c.code+"#q"+n});
-    });
+    CSCW.forEach((w,i)=>{ const n=i+1; weeks.push({title:"Week "+n+" · "+w.lec.replace(/Lecture \d+ — /,""), tasks:[
+      {type:"chk", code:W(n)+"-R01", tx:"Watch "+w.lec+" and note the key moves into Anki."},
+      {type:"chk", code:W(n)+"-PS01", tx:"Do "+w.pset+" — the real one on Harvard's site. Full attempt before any help."},
+      {type:"chk", code:W(n)+"-B01", tx:"Build "+w.b+"."},
+      {type:"chk", code:W(n)+"-EX01", tx:"Code journal, 150 words: what broke, why, and the fix."},
+      {type:"quiz", code:W(n)+"-Q01", tx:"Concept check — explain your build line by line, examined.", qkey:c.code+"#q"+n, p:P(cscCheckPrompt(w.b))},
+    ]});});
   } else if(c.kind==="mus"){
-    MUSW.forEach((w,i)=>{
-      const n=i+1;
-      rows.push({type:"wh", label:"WEEK "+n+" — "+w.omt.replace("OMT — ","")});
-      rows.push({type:"chk", code:W(n)+"-R01", label:"READ · "+w.omt});
-      rows.push({type:"chk", code:W(n)+"-W01", label:"WRITTEN · "+w.w});
-      rows.push({type:"chk", code:W(n)+"-KB01", label:"KEYBOARD · "+w.kb});
-      rows.push({type:"quiz", code:W(n)+"-Q01", label:"TEST · "+w.q, qkey:c.code+"#q"+n});
-    });
+    MUSW.forEach((w,i)=>{ const n=i+1; const tasks=[
+      {type:"chk", code:W(n)+"-R01", tx:"Read the Open Music Theory chapter: "+w.t+"."},
+      {type:"chk", code:W(n)+"-W01", tx:"Do "+w.w+"."},
+      {type:"chk", code:W(n)+"-KB01", tx:"Keyboard: "+w.kb+"."},
+    ];
+    if(w.q) tasks.push({type:"quiz", code:W(n)+"-Q01", tx:"Test — "+w.q+".", qkey:c.code+"#q"+n, p:P(musTestPrompt(w.t))});
+    weeks.push({title:"Week "+n+" · "+w.t, tasks});});
   } else if(c.items){
-    c.items.forEach((it,i)=> rows.push({type:"chk", code:"", label:it}));
+    weeks.push({title:"The work", tasks:c.items.map(it=>({type:"chk", code:it[0], tx:it[1]}))});
   }
-  return rows;
+  return weeks;
 }
+function flatChecks(c){ const out=[]; courseWeeks(c).forEach(w=>w.tasks.forEach(t=>{ if(t.type==="chk") out.push(t); })); return out; }
 
-/* ===== GRADING CALC ===== */
-const GW = {work:.40, quiz:.30, fin:.20, def:.10};
+/* ================= GRADING — one sentence, details on demand ================= */
+const GW={work:.40,quiz:.30,fin:.20,def:.10};
 function courseCalc(c){
-  const rows = courseRows(c);
-  const chks = rows.filter(r=>r.type==="chk");
-  let done=0; chks.forEach((r,i)=>{ if(S.checks[c.code+"#c"+i]) done++; });
-  const workPct = chks.length? done/chks.length*100 : 0;
+  const chks=flatChecks(c); let done=0; chks.forEach((t,i)=>{ if(S.checks[c.code+"#c"+i]) done++; });
+  const workPct=chks.length? done/chks.length*100:0;
   let qs=[]; for(const k in S.scores){ if(k.startsWith(c.code+"#q") && S.scores[k]!=null) qs.push(S.scores[k]); }
-  const quizAvg = qs.length? qs.reduce((a,b)=>a+b,0)/qs.length : null;
-  const fin = S.scores["f:"+c.code] ?? null;
-  const def = S.scores["d:"+c.code] ?? null;
-  if(c.kind==="lab"){ return {pct:workPct, letter: workPct>=100?"P":"…", done, total:chks.length, workPct, quizAvg, fin, def, lab:true}; }
-  let num = workPct*GW.work, den = GW.work;
+  const quizAvg=qs.length? qs.reduce((a,b)=>a+b,0)/qs.length:null;
+  const fin=S.scores["f:"+c.code]??null, def=S.scores["d:"+c.code]??null;
+  if(c.kind==="lab") return {pct:workPct, letter:workPct>=100?"P":"…", done, total:chks.length, workPct, quizAvg, fin, def};
+  let num=workPct*GW.work, den=GW.work;
   if(quizAvg!=null){num+=quizAvg*GW.quiz; den+=GW.quiz;}
   if(fin!=null){num+=fin*GW.fin; den+=GW.fin;}
   if(def!=null){num+=def*GW.def; den+=GW.def;}
-  const pct = den? num/den : 0;
-  const letter = pct>=90?"A": pct>=80?"B": pct>=70?"C":"NP";
-  return {pct, letter, done, total:chks.length, workPct, quizAvg, fin, def};
+  const pct=den?num/den:0;
+  return {pct, letter: pct>=90?"A":pct>=80?"B":pct>=70?"C":"NP", done, total:chks.length, workPct, quizAvg, fin, def};
 }
-function courseComplete(c,k){
-  if(c.kind==="lab") return k.workPct>=100;
-  return k.done===k.total && k.total>0 && k.fin!=null && k.def!=null && k.pct>=PASS;
-}
+function courseComplete(c,k){ if(c.kind==="lab") return k.workPct>=100; return k.done===k.total && k.total>0 && k.fin!=null && k.def!=null && k.pct>=PASS; }
 function repairList(){
   const out=[];
-  for(const k in S.scores){
-    const v=S.scores[k]; if(v==null || v>=PASS) continue;
-    let label=k;
-    if(k.startsWith("diag:")) label = k.slice(5)+" · PLACEMENT — repair plan: start earlier in the book";
-    else if(k.startsWith("f:")) label = k.slice(2)+" · FINAL EXAM — rework + retest";
-    else if(k.startsWith("d:")) label = k.slice(2)+" · ORAL DEFENSE — re-defend";
-    else { const m=k.split("#q"); label = m[0]+" · WEEK "+m[1]+" QUIZ — ERR: rework misses, retest fresh"; }
-    out.push({label, v});
+  for(const k in S.scores){ const v=S.scores[k]; if(v==null||v>=PASS) continue;
+    let label;
+    if(k.startsWith("diag:")) label=k.slice(5)+" placement — follow your repair plan, then move on";
+    else if(k.startsWith("f:")) label=k.slice(2)+" final — rework it, then retest";
+    else if(k.startsWith("d:")) label=k.slice(2)+" oral defense — re-defend when ready";
+    else { const m=k.split("#q"); label=m[0]+" week "+m[1]+" quiz — rework the misses, retest fresh"; }
+    out.push({label,v});
   }
   return out;
 }
-function rank(){ let r=RANKS[0][1]; for(const [x,t] of RANKS) if(S.xp>=x) r=t; return r; }
 
-/* ===== RENDER ===== */
-const view = document.getElementById("view");
-let cur="dash", openCourses = store.get("roi2_open", {});
+/* ================= RENDER ================= */
+const view=document.getElementById("view");
+let cur="dash", openCourses=store.get("roi3_open",{}), openWeeks=store.get("roi3_wk",{});
 
-function spineHTML(c){
-  return `<div class="spine">SPINE ▸ ${c.spine.map(s=>`<b>${s[0]}</b>${s[1]===true?'<span class="free">FREE</span>':''}`).join(" &nbsp;·&nbsp; ")}</div>`;
+function gradingDetails(){
+  return `<details class="grading"><summary>How grading works (tap if you care)</summary><div class="gtxt">
+  Most of your grade is just doing the work — 40%. Weekly quizzes are 30%, the final is 20%, and explaining it out loud is 10%.<br><br>
+  80 overall means you are ready to move on. Anything under 80 goes to Repairs: patch it, retest, cleared.<br><br>
+  This term is simply <b>Pass</b> — no letter, no GPA, no anxiety. Letters and GPA start in Term II.</div></details>`;
 }
+function spineHTML(c){ return `<div class="spine">The book${c.spine.length>1?"s":""}: ${c.spine.map(s=>`<b>${s[0]}</b>${s[1]===true?'<span class="free">FREE</span>':''}`).join(" · ")}</div>`; }
 function quizCell(qkey, sc, diag){
-  const stamp = sc==null? "" : diag? `<span class="stamp d">DIAG ${sc}${sc<PASS?" — REPAIR PLAN":""}</span>` : sc>=PASS? `<span class="stamp p">PASS ${sc}</span>` : `<span class="stamp r">REPAIR ${sc}</span>`;
-  return `<div class="qrow"><input type="number" min="0" max="100" placeholder="0–100" data-q="${qkey}" aria-label="score"><button data-log="${qkey}" data-diag="${diag?1:0}">LOG</button></div>${stamp}`;
+  const stamp = sc==null? "" : diag? `<span class="stamp d">logged ${sc}${sc<PASS?" — see your repair plan":""}</span>` : sc>=PASS? `<span class="stamp p">Cleared ✓ ${sc}</span>` : `<span class="stamp r">Needs repair · ${sc}</span>`;
+  return `<div class="qrow"><input type="number" min="0" max="100" placeholder="score" data-q="${qkey}" aria-label="score"><button data-log="${qkey}" data-diag="${diag?1:0}">Log</button>${stamp}</div>`;
+}
+function genBlock(pIdx, kind){
+  return `<div class="qrow" style="margin-top:6px"><button class="genbtn" data-gen="${pIdx}">Get ${kind}</button></div>
+  <div class="gen" id="gen-${pIdx}"><textarea readonly>${PROMPTS[pIdx]}</textarea>
+  <div class="qrow"><button class="genbtn" data-copy="${pIdx}">Copy</button><span class="note" style="margin:0">Paste this to Claude or ChatGPT — your examiner writes the real thing on the spot, fresh every time, so there is no answer key to peek at. That is the whole exam office.</span></div></div>`;
+}
+
+/* ---- placement exam UI ---- */
+function placementHTML(){
+  const p=S.plc;
+  let h=`<div class="plc"><h3>MAT101-PLACEMENT01 — the real thing, right here</h3>
+  <div class="note" style="margin-top:0">32 questions, six domains, aim for 60 minutes, closed book. It is diagnostic — it cannot hurt you, it only places you. Work on paper, then reveal the answers and check yourself honestly.</div>`;
+  let lastD=-1;
+  PQ.forEach((it,i)=>{
+    if(it.d!==lastD){ h+=`<div class="dom">${DOMS[it.d].name}</div>`; lastD=it.d; }
+    h+=`<div class="pq"><div>${i+1}. ${it.q}</div>`;
+    if(p.revealed){ h+=`<div class="ans">Answer: ${it.a}</div>
+      <label><input type="checkbox" data-plc="${i}" ${p.right[i]?"checked":""}> I got this one right</label>`; }
+    h+=`</div>`;
+  });
+  if(!p.revealed){ h+=`<div class="qrow" style="margin-top:12px"><button class="pl-btn" data-plreveal="1">I am done — show the answers</button></div>`; }
+  else {
+    const res=placementScore();
+    h+=`<div class="result"><b>${res.right} / 32 (${res.pct}%)</b><br>`;
+    if(res.weak.length){ h+=`<span class="weak">Repair plan before Week 1:</span><br>`+res.weak.map(d=>"· "+DOMS[d].name+" → "+DOMS[d].repair).join("<br>"); }
+    else h+=`Clean sweep across every domain. Start Week 1 at full speed.`;
+    h+=`</div>`;
+    if(!p.logged) h+=`<div class="qrow" style="margin-top:10px"><button class="pl-btn" data-pllog="1">Log my placement</button></div>`;
+    else h+=`<div class="note">Placement logged. It is diagnostic — it never touches your grade.</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+function placementScore(){
+  let right=0; const perD=DOMS.map(()=>({r:0,n:0}));
+  PQ.forEach((it,i)=>{ perD[it.d].n++; if(S.plc.right[i]){right++; perD[it.d].r++;} });
+  const weak=[]; perD.forEach((d,i)=>{ if(d.r/d.n<0.8) weak.push(i); });
+  return {right, pct:Math.round(right/32*100), weak};
+}
+
+function courseBody(c,k,locked){
+  let h=`<div class="cat">${c.desc}</div><div class="cat">Prereq: ${c.prereq}</div>`+spineHTML(c);
+  if(locked){ h+=`<div class="note">Opens after the prior term clears. Read everything now; buy the books only when the term begins — Constitution 3.</div>`; return h; }
+  if(c.kind!=="lab") h+=gradingDetails();
+  if(c.daily) h+=`<div class="note" style="margin-bottom:8px">${c.daily}</div>`;
+  if(c.placement) h+=placementHTML();
+  if(c.diag){ h+=`<div class="plc"><h3>${c.diag.code}</h3><div class="note" style="margin-top:0">${c.diag.label}</div>${quizCell(c.diag.qkey, S.scores[c.diag.qkey], true)}${c.diag.prompt? genBlock(P(c.diag.prompt),"exam"):""}</div>`; }
+  const weeks=courseWeeks(c);
+  let ci=0;
+  weeks.forEach((w,wi)=>{
+    const wid=c.code.replace(/\s/g,"")+"-wk"+wi;
+    const total=w.tasks.length;
+    let done=0;
+    const inner=w.tasks.map(t=>{
+      if(t.type==="chk"){ const key=c.code+"#c"+ci; ci++; const ck=!!S.checks[key]; if(ck)done++;
+        return `<div class="task"><input type="checkbox" class="chk" data-k="${key}" data-code="${t.code}" ${ck?"checked":""} aria-label="done"><div class="tx">${t.tx}</div><div class="tag">${t.code}</div></div>`; }
+      const sc=S.scores[t.qkey]; if(sc!=null&&sc>=PASS)done++;
+      return `<div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx">${t.tx}</div>${quizCell(t.qkey,sc)}${genBlock(t.p, t.code.includes("MID")?"midterm":"quiz")}</div><div class="tag">${t.code}</div></div>`;
+    }).join("");
+    const dots=Array.from({length:total},(_,i)=>`<span class="${i<done?'on':''}">●</span>`).join("");
+    const open = openWeeks[wid] ?? null;
+    weeks[wi]._done = done===total;
+    h+=`<div class="week" data-wid="${wid}" data-open="${open===null?'auto':open?'1':'0'}"><button class="wh" data-wk="${wid}">${w.title}<span class="dots">${dots}</span></button><div class="wk-body">${inner}</div></div>`;
+  });
+  if(c.kind!=="lab"){
+    const finlabel=c.finlabel||"Final exam";
+    const fp = c.finPrompt? c.finPrompt : (c.kind==="mat"? matFinalPrompt() : c.kind==="csc"? cscFinalPrompt() : musJuryPrompt());
+    h+=`<div class="week open"><button class="wh" style="cursor:default">Examination</button><div class="wk-body" style="display:block">
+    <div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx"><b style="color:var(--phos)">${finlabel}</b> — closed book, everything.</div>${quizCell("f:"+c.code,S.scores["f:"+c.code])}${genBlock(P(fp),"exam")}</div></div>
+    <div class="task"><div style="width:19px;flex:none"></div><div class="qwrap"><div class="tx"><b style="color:var(--phos)">Oral defense</b> — the ten questions, out loud, unaided.</div>${quizCell("d:"+c.code,S.scores["d:"+c.code])}${genBlock(P(defensePrompt(c.code+" — "+c.title)),"defense")}</div></div>
+    </div></div>`;
+  }
+  if(c.note) h+=`<div class="note">${c.note}</div>`;
+  return h;
+}
+
+function autoOpenWeeks(){
+  document.querySelectorAll(".week[data-open]").forEach(w=>{
+    const mode=w.dataset.open;
+    if(mode==="1") w.classList.add("open");
+    else if(mode==="auto"){
+      // open the first week that is not fully done
+      const parent=w.parentElement;
+      if(!parent._autoDone){
+        const dots=w.querySelectorAll(".dots span"); const on=w.querySelectorAll(".dots .on");
+        if(on.length<dots.length){ w.classList.add("open"); parent._autoDone=true; }
+      }
+    }
+  });
+}
+
+function renderCourses(){
+  PROMPTS=[];
+  let html="";
+  TERMS.forEach(t=>{
+    html+=`<div class="term-h"><h2>${t.name}</h2><small>${t.dates}</small>${t.locked?'<small class="lock">locked for logging · fully readable</small>':''}</div>`;
+    if(t.note) html+=`<div class="note" style="margin:-2px 0 8px">${t.note}</div>`;
+    t.courses.forEach(c=>{
+      const k=courseCalc(c); const id=c.code.replace(/\s/g,"");
+      const chip=t.locked? `<span class="grade-chip lk">▮</span>` : c.kind==="lab"? `<span class="grade-chip">${k.letter}</span>` : `<span class="grade-chip">${courseComplete(c,k)?(k.pct>=PASS?"P":"NP"):Math.round(k.pct)+"%"}</span>`;
+      html+=`<div class="course ${openCourses[id]?'open':''}"><button class="head" data-c="${id}"><span class="code">${c.code}</span><span>${c.title}</span><span class="cred">${c.cr} cr</span>${chip}</button><div class="body">${openCourses[id]?courseBody(c,k,t.locked):""}</div></div>`;
+    });
+  });
+  view.innerHTML=html;
+  view.querySelectorAll("button.head").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.c; openCourses[id]=!openCourses[id]; store.set("roi3_open",openCourses); render(); }; });
+  autoOpenWeeks();
+  bindInputs();
+}
+
+function bindInputs(){
+  view.querySelectorAll("button.wh[data-wk]").forEach(b=>{ b.onclick=()=>{ const id=b.dataset.wk; const el=b.parentElement; const now=!el.classList.contains("open"); el.classList.toggle("open"); openWeeks[id]=now; store.set("roi3_wk",openWeeks); }; });
+  view.querySelectorAll(".chk").forEach(ch=>{ ch.onchange=()=>{ S.checks[ch.dataset.k]=ch.checked;
+    if(ch.checked){ award(10); touchStreak(); logEv((ch.dataset.code||"item")+" done · +10 xp","hot"); flash("Done ✓ +10 xp"); }
+    save(); render(); }; });
+  view.querySelectorAll("button[data-log]").forEach(b=>{ b.onclick=()=>{ const key=b.dataset.log, diag=b.dataset.diag==="1";
+    const inp=view.querySelector(`input[data-q="${CSS.escape(key)}"]`); const v=Math.max(0,Math.min(100,Number(inp.value)));
+    if(inp.value===""||isNaN(v)) return;
+    S.scores[key]=v; award(v); touchStreak();
+    if(diag){ logEv(key+" diagnostic "+v,"hot"); flash("Placement logged · "+v); }
+    else if(v>=PASS){ logEv(key+" scored "+v+" · cleared","hot"); flash("Cleared ✓ "+v+" · +"+v+" xp"); }
+    else { logEv(key+" scored "+v+" · to Repairs","warn"); flash("To Repairs · "+v+" — patch it, retest"); }
+    save(); render(); }; });
+  view.querySelectorAll("button[data-gen]").forEach(b=>{ b.onclick=()=>{ document.getElementById("gen-"+b.dataset.gen).classList.toggle("show"); }; });
+  view.querySelectorAll("button[data-copy]").forEach(b=>{ b.onclick=()=>{ const t=PROMPTS[b.dataset.copy];
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>flash("Copied — paste to your examiner")); }
+    else { const ta=document.querySelector("#gen-"+b.dataset.copy+" textarea"); ta.select(); try{document.execCommand("copy"); flash("Copied — paste to your examiner");}catch(e){} } }; });
+  view.querySelectorAll("input[data-plc]").forEach(ch=>{ ch.onchange=()=>{ S.plc.right[ch.dataset.plc]=ch.checked; save(); }; });
+  const rv=view.querySelector("button[data-plreveal]"); if(rv) rv.onclick=()=>{ S.plc.revealed=true; save(); logEv("MAT101-PLACEMENT01 answers revealed — self-check honestly","hot"); render(); };
+  const lg=view.querySelector("button[data-pllog]"); if(lg) lg.onclick=()=>{ const res=placementScore(); S.scores["diag:MAT 101"]=res.pct; S.plc.logged=true; award(50); touchStreak();
+    logEv("MAT101-PLACEMENT01 logged · "+res.pct+"%"+(res.weak.length?" · repair plan issued":" · clean sweep"),"hot"); flash("Placement logged · "+res.pct+"%"); save(); render(); };
+}
+
+/* ---- next up ---- */
+function nextUp(){
+  const out=[];
+  const t1=TERMS[0];
+  for(const c of t1.courses){
+    if(c.placement && !S.plc.logged){ out.push({cc:c.code, tx:"Take the placement exam — 32 real questions, sitting right in the course.", id:c.code.replace(/\s/g,"")}); continue; }
+    if(c.diag && S.scores[c.diag.qkey]==null){ out.push({cc:c.code, tx:"Run the diagnostic: "+c.diag.label.split(".")[0]+".", id:c.code.replace(/\s/g,"")}); continue; }
+    const chks=flatChecks(c); let found=null;
+    for(let i=0;i<chks.length;i++){ if(!S.checks[c.code+"#c"+i]){ found=chks[i]; break; } }
+    if(found) out.push({cc:c.code, tx:found.tx, id:c.code.replace(/\s/g,"")});
+  }
+  return out.slice(0,4);
 }
 
 function renderDash(){
-  const t1=TERMS[0];
-  let earned=0, possible=0;
+  const t1=TERMS[0]; let earned=0, possible=0;
   t1.courses.forEach(c=>{ possible+=c.cr; const k=courseCalc(c); if(courseComplete(c,k)) earned+=c.cr; });
-  const reps = repairList();
-  view.innerHTML = `
-  <div class="panel"><div class="ph">STUDENT STATUS</div>
+  const reps=repairList(); const nx=nextUp();
+  view.innerHTML=`
+  <div class="panel"><div class="ph">Next up</div>
+    ${nx.length? nx.map(n=>`<div class="next-card"><span class="cc">${n.cc}</span><span style="flex:1">${n.tx}</span><button data-go="${n.id}">Go</button></div>`).join("") : `<div class="note">Everything current is done. Open Courses and pull the next week forward — or rest. Both count.</div>`}
+  </div>
+  <div class="panel"><div class="ph">Student status</div>
     <div class="kv">
       <div><b>${rank()}</b><span>rank</span></div>
       <div><b>${S.xp}</b><span>xp</span></div>
       <div><b>${S.streak||0}</b><span>day streak</span></div>
       <div><b>${earned}/${possible}</b><span>Term I credits</span></div>
-      <div><b style="${reps.length?'color:var(--amber)':''}">${reps.length}</b><span>repair queue</span></div>
+      <div><b style="${reps.length?'color:var(--amber)':''}">${reps.length}</b><span>repairs</span></div>
     </div>
     <div class="bar" aria-hidden="true"><i style="width:${possible?earned/possible*100:0}%"></i></div>
-    <div class="note">TERM I · AUG 9 – OCT 17 · standing: ${reps.length? "REPAIR REQUIRED":"GOOD STANDING"}</div>
+    <div class="note">Term I · Aug 9 – Oct 17 · ${reps.length? "a few things in Repairs — normal, that is the system working":"good standing"}</div>
   </div>
-  <div class="panel"><div class="ph">ERROR LOG — REPAIR QUEUE</div>
-    ${reps.length? reps.map(r=>`<div class="repair-item">▸ ${r.label} (${r.v})</div>`).join("") : '<div class="note">Clear. Every miss lands here as an ERR item: rework fresh, retest, re-log to clear. The MIT rule — repair before advancement.</div>'}
+  <div class="panel"><div class="ph">Repairs</div>
+    ${reps.length? reps.map(r=>`<div class="repair-item">▸ ${r.label} (${r.v})</div>`).join("") : `<div class="note">Empty. When a score lands under 80 it waits here — patch it, retest, cleared. Misses are fuel, not verdicts.</div>`}
   </div>
-  <div class="panel"><div class="ph">TODAY</div>
-    <div class="note" style="color:var(--paper)">1 · Anki, 20 min. &nbsp;2 · The 4:30 deep block. &nbsp;3 · One finished artifact before shutdown. &nbsp;4 · Sleep window holds: 8:30p–4:00a.</div>
-    <div class="note">Constitution 16: no daily profit target. Constitution 17: STB 090 outranks everything until its loops close.</div>
+  <div class="panel"><div class="ph">Today</div>
+    <div style="font-size:14px">1 · Anki, 20 minutes. &nbsp;2 · The 4:30 deep block. &nbsp;3 · One finished thing before shutdown. &nbsp;4 · Sleep window holds — 8:30p to 4:00a.</div>
+    <div class="note">No daily profit target — Constitution 16. Stabilization outranks everything — Constitution 17.</div>
   </div>
-  <div class="panel"><div class="ph">EVENT LOG</div>
-    <div id="eventlog" aria-live="polite">${S.log.map(e=>`<div><span class="t">${e.t}</span><span class="${e.cls||''}">${e.msg}</span></div>`).join("") || '<div><span class="t">--:--:--</span>SYSTEM READY. AWAITING FIRST ENTRY.</div>'}</div>
+  <div class="panel"><div class="ph">Event log</div>
+    <div id="eventlog" aria-live="polite">${S.log.map(e=>`<div><span class="t">${e.t}</span><span class="${e.cls||''}">${e.msg}</span></div>`).join("")||'<div><span class="t">--:--:--</span>System ready. First move: the MAT 101 placement exam.</div>'}</div>
   </div>`;
-}
-
-function courseBody(c, k, locked){
-  let h = `<div class="cat" style="margin-top:10px">CATALOG ▸ ${c.desc}</div><div class="cat">PREREQ ▸ ${c.prereq}</div>` + spineHTML(c);
-  if(locked){ h += `<div class="note">▮ Logging opens when the prior term clears. The syllabus and library are readable now — Constitution 3: acquire books only when the term begins.</div>`; return h; }
-  if(c.kind!=="lab") h += `<div class="assess">${GRADE_LINE}</div>`;
-  if(c.daily) h += `<div class="note" style="margin-bottom:8px">${c.daily}</div>`;
-  const rows = courseRows(c);
-  let ci=0;
-  h += `<table>`;
-  rows.forEach(r=>{
-    if(r.type==="wh"){ h += `<tr class="wh"><td colspan="3">${r.label}</td></tr>`; }
-    else if(r.type==="chk"){
-      const key=c.code+"#c"+ci; ci++;
-      h += `<tr><td style="width:26px"><input type="checkbox" class="chk" data-k="${key}" data-code="${r.code||key}" ${S.checks[key]?'checked':''} aria-label="done"></td><td colspan="2"><span class="wcode">${r.code}</span> &nbsp;${r.label}</td></tr>`;
-    }
-    else if(r.type==="quiz"){
-      h += `<tr><td style="width:26px"></td><td><span class="wcode">${r.code}</span> &nbsp;${r.label}</td><td style="width:160px">${quizCell(r.qkey, S.scores[r.qkey])}</td></tr>`;
-    }
-    else if(r.type==="diag"){
-      h += `<tr><td style="width:26px"></td><td><span class="wcode">${r.code}</span> &nbsp;${r.label}</td><td style="width:160px">${quizCell(r.qkey, S.scores[r.qkey], true)}</td></tr>`;
-    }
-  });
-  if(c.kind!=="lab"){
-    const finlabel = c.finlabel || "FINAL EXAM";
-    h += `<tr class="wh"><td colspan="3">EXAMINATION</td></tr>
-    <tr><td></td><td><b style="color:var(--phos)">${finlabel}</b> — closed book, cumulative</td><td style="width:160px">${quizCell("f:"+c.code, S.scores["f:"+c.code])}</td></tr>
-    <tr><td></td><td><b style="color:var(--phos)">ORAL DEFENSE</b> — the ten tutorial questions, live and unaided</td><td>${quizCell("d:"+c.code, S.scores["d:"+c.code])}</td></tr>`;
-  }
-  h += `</table>`;
-  if(c.note) h += `<div class="note">${c.note}</div>`;
-  return h;
-}
-
-function renderCourses(){
-  let html="";
-  TERMS.forEach(t=>{
-    html += `<div class="term-h"><h2>${t.name}</h2><small>${t.dates}</small>${t.locked?'<small class="lock">▮ LOCKED FOR LOGGING — FULLY READABLE</small>':''}</div>`;
-    if(t.note) html += `<div class="note" style="margin:-2px 0 8px">${t.note}</div>`;
-    t.courses.forEach(c=>{
-      const k=courseCalc(c);
-      const id=c.code.replace(/\s/g,"");
-      const chip = t.locked? `<span class="grade-chip lk">▮</span>`
-        : c.kind==="lab"? `<span class="grade-chip">${k.letter}</span>`
-        : t.pnp? `<span class="grade-chip ${courseComplete(c,k)&&k.pct<PASS?'np':''}">${courseComplete(c,k)?(k.pct>=PASS?'P':'NP'):Math.round(k.pct)+'%'}</span>`
-        : `<span class="grade-chip">${k.letter}</span>`;
-      html += `<div class="course ${openCourses[id]?'open':''}">
-        <button class="head" data-c="${id}"><span class="code">${c.code}</span><span>${c.title}</span><span class="cred">${c.cr} CR</span>${chip}</button>
-        <div class="body">${courseBody(c,k,t.locked)}</div>
-      </div>`;
-    });
-  });
-  view.innerHTML = html;
-  view.querySelectorAll("button.head").forEach(b=>{
-    b.onclick=()=>{ const id=b.dataset.c; openCourses[id]=!openCourses[id]; store.set("roi2_open",openCourses); render(); };
-  });
-  bindInputs();
-}
-
-function bindInputs(){
-  view.querySelectorAll(".chk").forEach(ch=>{
-    ch.onchange=()=>{
-      S.checks[ch.dataset.k]=ch.checked;
-      if(ch.checked){ S.xp+=10; touchStreak(); logEv((ch.dataset.code||"ITEM")+" ▸ COMPLETE +10XP","hot"); flash("+10 XP ▸ LOGGED"); }
-      save(); render();
-    };
-  });
-  view.querySelectorAll("button[data-log]").forEach(b=>{
-    b.onclick=()=>{
-      const key=b.dataset.log, diag=b.dataset.diag==="1";
-      const inp=view.querySelector(`input[data-q="${CSS.escape(key)}"]`);
-      const v=Math.max(0,Math.min(100,Number(inp.value)));
-      if(inp.value===""||isNaN(v)) return;
-      S.scores[key]=v; S.xp+=v; touchStreak();
-      if(diag){ logEv(key+" DIAGNOSTIC "+v+(v<PASS?" ▸ REPAIR PLAN REQUIRED":" ▸ CLEARED"),"hot"); flash("DIAGNOSTIC LOGGED ▸ "+v); }
-      else if(v>=PASS){ logEv(key+" SCORED "+v+" ▸ PASS +"+v+"XP","hot"); flash("PASS ▸ "+v+" · +"+v+" XP"); }
-      else { logEv(key+" SCORED "+v+" ▸ ERR OPENED — rework, retest","warn"); flash("REPAIR REQUIRED ▸ "+v); }
-      save(); render();
-    };
-  });
+  view.querySelectorAll("button[data-go]").forEach(b=>{ b.onclick=()=>{ openCourses[b.dataset.go]=true; store.set("roi3_open",openCourses);
+    document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v==="courses")); cur="courses"; render(); window.scrollTo(0,0); }; });
 }
 
 function renderTranscript(){
   let rows="", gp=0, gc=0, credEarned=0;
   TERMS.forEach(t=>{
-    rows += `<tr><td colspan="4" style="color:var(--phos);font-family:'VT323',monospace;font-size:18px;padding-top:12px">${t.name}</td></tr>`;
-    t.courses.forEach(c=>{
-      const k=courseCalc(c);
-      let g="—";
-      if(!t.locked){
-        if(c.kind==="lab") g=k.letter;
-        else if(courseComplete(c,k)) g = t.pnp? (k.pct>=PASS?"P":"NP") : k.letter;
-        else g = "IN PROGRESS · "+Math.round(k.pct)+"%";
-        if(courseComplete(c,k)){ credEarned+=c.cr; if(!t.pnp && c.kind!=="lab"){ const pts={A:4,B:3,C:2,NP:0}[k.letter]; gp+=pts*c.cr; gc+=c.cr; } }
-      }
-      rows += `<tr><td class="wcode" style="font-size:13px;color:var(--phos)">${c.code}</td><td>${c.title}</td><td>${c.cr} CR</td><td>${g}</td></tr>`;
-    });
+    rows+=`<tr><td colspan="4" style="color:var(--phos);font-family:'VT323',monospace;font-size:19px;padding-top:12px">${t.name}</td></tr>`;
+    t.courses.forEach(c=>{ const k=courseCalc(c); let g="—";
+      if(!t.locked){ if(c.kind==="lab") g=k.letter; else if(courseComplete(c,k)) g=t.pnp?(k.pct>=PASS?"P":"NP"):k.letter; else g="in progress · "+Math.round(k.pct)+"%";
+        if(courseComplete(c,k)){ credEarned+=c.cr; if(!t.pnp&&c.kind!=="lab"){ const pts={A:4,B:3,C:2,NP:0}[k.letter]; gp+=pts*c.cr; gc+=c.cr; } } }
+      rows+=`<tr><td style="color:var(--phos)">${c.code}</td><td>${c.title}</td><td>${c.cr}</td><td>${g}</td></tr>`; });
   });
-  const gpa = gc? (gp/gc) : null;
-  const honors = gpa==null? "" : gpa>=3.9? " · SUMMA CUM LAUDE track" : gpa>=3.7? " · MAGNA CUM LAUDE track" : gpa>=3.5? " · CUM LAUDE track" : "";
-  view.innerHTML = `<div class="panel"><div class="ph">OFFICIAL TRANSCRIPT</div>
-    <table class="tr-table"><tr><th>CODE</th><th>COURSE</th><th>CR</th><th>GRADE</th></tr>${rows}</table>
-    <div class="gpa-line">CREDITS EARNED: ${credEarned} &nbsp;·&nbsp; GPA (graded terms): ${gpa==null?"—":gpa.toFixed(2)}${honors}</div>
-    <div class="note">Term I is Pass / No Pass and excluded from GPA — the Caltech + MIT first-year rule. Labs (090) grade P on completion, zero credit. Mastery rule: 80%+ with every essential competency, or the course is repaired, not passed. Latin honors thresholds: 3.5 / 3.7 / 3.9.</div>
-  </div>`;
+  const gpa=gc?gp/gc:null;
+  const honors=gpa==null?"":gpa>=3.9?" · summa cum laude track":gpa>=3.7?" · magna cum laude track":gpa>=3.5?" · cum laude track":"";
+  view.innerHTML=`<div class="panel"><div class="ph">Transcript</div>
+  <table class="tr-table"><tr><th>Code</th><th>Course</th><th>Cr</th><th>Grade</th></tr>${rows}</table>
+  <div class="gpa-line">Credits: ${credEarned} · GPA: ${gpa==null?"—":gpa.toFixed(2)}${honors}</div>
+  <div class="note">Term I is Pass / No Pass and stays out of the GPA — the MIT and Caltech first-year rule. Labs grade P on completion. 80%+ with every essential skill shown, or a course goes to Repairs instead of passing. Latin honors at 3.5 / 3.7 / 3.9.</div></div>`;
 }
 
 function renderLibrary(){
-  let h = `<div class="panel"><div class="ph">THE REQUIRED LIBRARY — EVERY BOOK, EVERY TERM</div>
-  <div class="note" style="margin-bottom:6px">Constitution 3: acquire only when the term begins. Everything marked FREE costs nothing — the entire quantitative spine is $0.</div>`;
-  LIBRARY.forEach(sec=>{
-    h += `<div class="lib-term">${sec.t}</div><ul class="lib">`;
-    sec.items.forEach(([n,f])=>{ h += `<li>${n}${f?'<span class="free">FREE</span>':''}</li>`; });
-    h += `</ul>`;
-  });
-  h += `<div class="carver"><b>THE CARVER SEQUENCE</b> — the applied quant spine, in reading order:<br>
-  I · <b>Leveraged Trading</b> (Term II) — the Starter System: your first fully specified rules-based system.<br>
+  let h=`<div class="panel"><div class="ph">The library — every book, every term</div>
+  <div class="note" style="margin:0 0 6px">Buy only when the term begins — Constitution 3. Everything marked FREE costs nothing: the entire quantitative spine is $0.</div>`;
+  LIBRARY.forEach(sec=>{ h+=`<div class="lib-term">${sec.t}</div><ul class="lib">`;
+    sec.items.forEach(([n,f])=>{ h+=`<li>${n}${f?'<span class="free">FREE</span>':''}</li>`; }); h+=`</ul>`; });
+  h+=`<div class="carver"><b>The Carver sequence</b> — the applied quant spine, in reading order:<br>
+  I · <b>Leveraged Trading</b> (Term II) — the Starter System, your first fully specified rules-based system.<br>
   II · <b>Systematic Trading</b> (Term III) — the full design framework, run through pysystemtrade, his own open-source engine.<br>
-  III · <b>Advanced Futures Trading Strategies</b> (Term IV) — 30+ diversified futures systems. This is the "multiple profitable trading bots" book.<br>
+  III · <b>Advanced Futures Trading Strategies</b> (Term IV) — thirty-plus diversified futures systems. The "multiple profitable trading bots" book.<br>
   Paired with Aronson (Term III) and López de Prado (Term IV) so every edge is proven real before it is trusted.</div></div>`;
-  view.innerHTML = h;
+  view.innerHTML=h;
 }
 
 function renderCharter(){
-  view.innerHTML = `<div class="panel"><div class="ph">HONOR CODE — THE FIRST-ATTEMPT STANDARD</div>
-    <ol class="rulelist">${HONOR.map(r=>`<li>${r}</li>`).join("")}</ol></div>
-  <div class="panel"><div class="ph">THE ACADEMIC CONSTITUTION</div>
-    <ol class="rulelist">${CONSTITUTION.map(r=>`<li>${r}</li>`).join("")}</ol></div>
-  <div class="panel"><div class="ph">THE TEN TUTORIAL QUESTIONS</div>
-    <ol class="rulelist">${TUTORIAL.map(r=>`<li>${r}</li>`).join("")}</ol>
-    <div class="note">Once weekly, one item is submitted for live defense. The work is completed before the conversation — the Oxford rule.</div></div>
-  <div class="panel"><div class="ph">GRADUATION ARTIFACTS</div>
-    <ol class="rulelist"><li>Quantitative Research Thesis — reproducible package, paper, oral defense.</li>
-    <li>Composition capstone — 12–20 min multi-movement work; honors: Symphony No. 1.</li>
-    <li>Visual IP Exhibition — collection, owned product, documented sales process.</li>
-    <li>Defense of the Integrated Operator — sleep, food, strength, regulation, personal constitution.</li></ol></div>`;
+  view.innerHTML=`<div class="panel"><div class="ph">Honor code — the first-attempt standard</div><ol class="rulelist">${HONOR.map(r=>`<li>${r}</li>`).join("")}</ol></div>
+  <div class="panel"><div class="ph">The academic constitution</div><ol class="rulelist">${CONSTITUTION.map(r=>`<li>${r}</li>`).join("")}</ol></div>
+  <div class="panel"><div class="ph">The ten tutorial questions</div><ol class="rulelist">${TUTORIAL.map(r=>`<li>${r}</li>`).join("")}</ol>
+  <div class="note">Once a week, one piece of work gets defended out loud. The work comes first, the conversation second — the Oxford rule.</div></div>
+  <div class="panel"><div class="ph">Graduation artifacts</div><ol class="rulelist"><li>Quantitative research thesis — reproducible package, paper, oral defense.</li><li>Composition capstone — a 12–20 minute multi-movement work; honors: Symphony No. 1.</li><li>Visual IP exhibition — collection, owned product, documented sales process.</li><li>Defense of the integrated operator — sleep, food, strength, regulation, and the personal constitution.</li></ol></div>`;
 }
 
 function render(){
@@ -613,10 +712,8 @@ function render(){
   else if(cur==="library") renderLibrary();
   else renderCharter();
 }
-document.querySelectorAll("nav button").forEach(b=>{
-  b.onclick=()=>{ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); cur=b.dataset.v; render(); };
-});
-logEv("SESSION START ▸ "+today());
+document.querySelectorAll("nav button").forEach(b=>{ b.onclick=()=>{ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); cur=b.dataset.v; render(); }; });
+logEv("Session start · "+today());
 render();
 </script>
 </body>
